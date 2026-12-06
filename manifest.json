@@ -254,6 +254,10 @@
       {
         "name": "token-waste-elimination",
         "path": "skills/token-waste-elimination/SKILL.md"
+      },
+      {
+        "name": "youtube-research",
+        "path": "skills/youtube-research/SKILL.md"
       }
     ],
     "instructions": [
