@@ -4,7 +4,7 @@
 
 **Your assistant is fast, confident, and too often wrong. Give it a discipline.**
 
-Alex ACT ONE is a pack of 60 skills for Muse, Meta's personal AI assistant, ported from the [Copilot edition](https://github.com/fabioc-aloha/Alex_ACT_ONE). It changes how the assistant works: frame the problem before solving it, look for evidence against its first answer, and check what it produced before calling it done. There is no plugin loader and nothing to register: copy the skill folders in and they are live.
+Alex ACT ONE is a pack of 61 skills for Muse, Meta's personal AI assistant, ported from the [Copilot edition](https://github.com/fabioc-aloha/Alex_ACT_ONE). It changes how the assistant works: frame the problem before solving it, look for evidence against its first answer, and check what it produced before calling it done. There is no plugin loader and nothing to register: copy the skill folders in and they are live.
 
 **See the difference:** the same loaded prompt, "Our dashboard takes 8 seconds to load. Rust rewrite, or Redis caching?", handled two ways. Try it yourself with [the evaluation guide](docs/launch/evaluation-guide.md).
 
@@ -79,7 +79,7 @@ banners, then check that what rendered says what you meant.
 write project-specific skills from work you keep repeating, and consolidate what
 a session learned into something reusable.
 
-60 skills, 15 opt-in modules, and 15 chat-ready prompts. There is no MCP server
+61 skills, 15 opt-in modules, and 15 chat-ready prompts. There is no MCP server
 to install, register, or provision — the capabilities the Copilot edition's
 servers provided are native to Muse (see below).
 
@@ -284,7 +284,7 @@ new `flint-interactions` skill, the `convert`, `render-chart`, and
 0.9.1 converter-safety fixes, and the refreshed opt-in modules. Copilot-host
 machinery (the plugin installer, CI, Mall delivery) stays flagship-only; the
 per-item record is in [PORT-NOTES.md](PORT-NOTES.md). The manifest now
-declares 60 skills.
+declares 61 skills.
 
 ## Native capabilities instead of MCP servers
 

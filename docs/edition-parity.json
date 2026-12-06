@@ -58,6 +58,10 @@
     {
       "reason": "Satellite-native addition: briefs Muse subagents with explicit scope boundaries.",
       "skill": "scoped-delegation"
+    },
+    {
+      "reason": "Satellite-native addition: evidence-first YouTube research over the youtube-mcp-tools MCP server wired as a Muse connector; the flagship ships that server as a Copilot plugin, not a skill.",
+      "skill": "youtube-research"
     }
   ]
 }

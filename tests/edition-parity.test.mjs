@@ -41,7 +41,7 @@ test('every excluded entry carries a reason and a native equivalent', () => {
 });
 
 test('museOnly records the satellite-native skills, all active', () => {
-  assert.deepEqual(museOnlyNames, ['ai-tell-audit', 'github-data-api-push', 'scoped-delegation']);
+  assert.deepEqual(museOnlyNames, ['ai-tell-audit', 'github-data-api-push', 'scoped-delegation', 'youtube-research']);
   for (const e of parity.museOnly) {
     assert.ok(activeNames.includes(e.skill), `${e.skill} listed as museOnly but not active`);
     assert.ok(e.reason && e.reason.length > 0, `${e.skill} has no reason`);
