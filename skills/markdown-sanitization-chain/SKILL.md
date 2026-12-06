@@ -92,9 +92,9 @@ of allowing user-supplied event attributes through DOMPurify.
 
 ## Related
 
-- [markdown-mermaid](../markdown-mermaid/SKILL.md) — markdown + Mermaid style guide
-- [markdown-mermaid § Mode Fragility](../markdown-mermaid/SKILL.md) — silent render failures
-- [lint-clean-markdown](../lint-clean-markdown/SKILL.md) — author-side hygiene
+- `markdown-mermaid` — markdown + Mermaid style guide
+- markdown-mermaid § Mode Fragility — silent render failures
+- `lint-clean-markdown` — author-side hygiene
 
 ## Would Revise If
 

@@ -4,10 +4,10 @@ import { mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { spawnCommand } from '../../../scripts/process-launch.mjs';
-import deps from '../../../scripts/shared/dependencies.cjs';
-import runtimeStatus from '../../../scripts/shared/runtime-status.cjs';
-import versionAudit from '../../../scripts/shared/version-audit.cjs';
+import { spawnCommand } from './process-launch.mjs';
+import deps from './shared/dependencies.cjs';
+import runtimeStatus from './shared/runtime-status.cjs';
+import versionAudit from './shared/version-audit.cjs';
 
 // Read from the shared registry rather than restating the pins. Two copies of
 // the same three versions drift silently, and the copy a reader trusts is

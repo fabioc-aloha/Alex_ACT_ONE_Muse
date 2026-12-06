@@ -280,14 +280,14 @@ new vocabulary.
 
 ## Platform Adoption
 
-ONE includes a portable scaffold command for supported platforms. Resolve
-`<plugin-root>` to the installed ONE package or explicitly selected canonical
-checkout, not the adopter's working directory. A standalone copied skill does
-not include this tool; locate the original package before using this optional
-workflow. Preview the intended locations first:
+ONE includes a portable scaffold command for supported platforms, bundled
+with this skill at `./scripts/scaffold-platform.cjs`. Resolve `<skill-root>`
+to this skill's actual location in the installed ONE package or the
+explicitly selected canonical checkout, not the adopter's working directory.
+Preview the intended locations first:
 
 ```powershell
-node "<plugin-root>\scripts\scaffold-platform.cjs" --platform <platform> --target "<target-root>"
+node "<skill-root>\scripts\scaffold-platform.cjs" --platform <platform> --target "<target-root>"
 ```
 
 Run again with `--apply` only after the user approves the displayed files.

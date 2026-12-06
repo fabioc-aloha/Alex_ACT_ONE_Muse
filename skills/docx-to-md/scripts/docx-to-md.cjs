@@ -49,10 +49,10 @@ process.on("uncaughtException", (err) => {
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
-const { runTool } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'tool-runner.cjs'));
-const { resolveLocalImagePath } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'local-image-path.cjs'));
-const { transformOutsideMarkdownCode } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'markdown-preprocessor.cjs'));
-const { publishFiles } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'output-publication.cjs'));
+const { runTool } = require(path.join(__dirname, 'shared', 'tool-runner.cjs'));
+const { resolveLocalImagePath } = require(path.join(__dirname, 'shared', 'local-image-path.cjs'));
+const { transformOutsideMarkdownCode } = require(path.join(__dirname, 'shared', 'markdown-preprocessor.cjs'));
+const { publishFiles } = require(path.join(__dirname, 'shared', 'output-publication.cjs'));
 
 // ---------------------------------------------------------------------------
 // Post-processing transforms

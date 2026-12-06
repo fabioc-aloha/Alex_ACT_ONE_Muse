@@ -41,7 +41,7 @@ process.on("uncaughtException", (err) => {
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { runTool } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'tool-runner.cjs'));
+const { runTool } = require(path.join(__dirname, 'shared', 'tool-runner.cjs'));
 
 // ---------------------------------------------------------------------------
 // CLI argument parsing

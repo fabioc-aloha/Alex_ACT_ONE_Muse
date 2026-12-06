@@ -14,7 +14,7 @@ lastReviewed: 2026-11-07
 
 Deterministic figure production for books, reports, and any artifact where a figure's numbers have to survive re-generation and stay auditable. Book-tested: 53 figures across 14 chapters.
 
-The engineering side of the illustration workflow. [`print-svg-style-guide`](../print-svg-style-guide/SKILL.md) governs how figures LOOK; this skill governs how they get MADE, VERSIONED, and AUDITED.
+The engineering side of the illustration workflow. `print-svg-style-guide` governs how figures LOOK; this skill governs how they get MADE, VERSIONED, and AUDITED.
 
 ## The generator pattern
 
@@ -213,14 +213,14 @@ Before hoisting, the figure count typically lives scattered across three or four
 | Bump the figure count without hoisting | Every separate count is a future stale-count bug |
 | Predict `expectedPages` from figure count | Measure it off the built PDF |
 | Assume a dropped-in test runs | Explicit test lists silently skip unregistered files |
-| Ship XML-invalid SVG | See [`render-verify`](../render-verify/SKILL.md) § SVG XML invalid |
+| Ship XML-invalid SVG | See `render-verify` § SVG XML invalid |
 
 ## Related skills
 
-- [`print-svg-style-guide`](../print-svg-style-guide/SKILL.md) — how figures LOOK. Governs the SVG this skill emits.
-- [`chart-big-idea`](../chart-big-idea/SKILL.md) — Step 0.5 (earn-a-figure) and Step 4.5 (focus discipline) run BEFORE this skill fires. Decides whether the figure should exist.
-- [`flint-chart`](../flint-chart/SKILL.md) — exploration tool during figure design. Not the shipping path for print-quality figures.
-- [`render-verify`](../render-verify/SKILL.md) — post-render check. § SVG XML invalid and § Prose-coupling check fire on the artifacts this skill produces.
+- `print-svg-style-guide` — how figures LOOK. Governs the SVG this skill emits.
+- `chart-big-idea` — Step 0.5 (earn-a-figure) and Step 4.5 (focus discipline) run BEFORE this skill fires. Decides whether the figure should exist.
+- `flint-chart` — exploration tool during figure design. Not the shipping path for print-quality figures.
+- `render-verify` — post-render check. § SVG XML invalid and § Prose-coupling check fire on the artifacts this skill produces.
 
 ## Would revise if
 

@@ -47,17 +47,17 @@ process.on("uncaughtException", (err) => {
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { runTool } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'tool-runner.cjs'));
-const { resolveLocalImagePath } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'local-image-path.cjs'));
-const { screenExecutableHtml } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'html-screening.cjs'));
+const { runTool } = require(path.join(__dirname, 'shared', 'tool-runner.cjs'));
+const { resolveLocalImagePath } = require(path.join(__dirname, 'shared', 'local-image-path.cjs'));
+const { screenExecutableHtml } = require(path.join(__dirname, 'shared', 'html-screening.cjs'));
 
 // ---------------------------------------------------------------------------
 // Shared module imports
 // ---------------------------------------------------------------------------
 let sharedPreprocessor, sharedMermaid;
 try {
-  sharedPreprocessor = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'markdown-preprocessor.cjs'));
-  sharedMermaid = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'mermaid-pipeline.cjs'));
+  sharedPreprocessor = require(path.join(__dirname, 'shared', 'markdown-preprocessor.cjs'));
+  sharedMermaid = require(path.join(__dirname, 'shared', 'mermaid-pipeline.cjs'));
 } catch {
   console.error('WARN: shared modules not found -- some features will be limited');
 }

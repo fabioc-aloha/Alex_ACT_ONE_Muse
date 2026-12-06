@@ -8,6 +8,6 @@ lastReviewed: 2026-11-07
 
 Compatibility entrypoint for curation-specific likelihood/impact and approval routing.
 
-Load and follow [critical-thinking](../critical-thinking/SKILL.md) in **curation** mode before proceeding. Pass the original inputs and constraints; use its selected reference and output contract. Do not copy its procedure or load this alias again from the owner.
+Load and follow `critical-thinking` in **curation** mode before proceeding. Pass the original inputs and constraints; use its selected reference and output contract. Do not copy its procedure or load this alias again from the owner.
 
 If the owner is unavailable, report the missing capability and stop. This alias grants no additional write, installation, or publication authority.

@@ -208,13 +208,13 @@ should not have to rediscover it, and the source's maintainer may want to know.
 
 ## Composes With
 
-- [anti-hallucination](../anti-hallucination/SKILL.md) — the same discipline
+- `anti-hallucination` — the same discipline
   applied to claims you are generating rather than reading
-- [security-and-hardening](../security-and-hardening/SKILL.md) — when step 3 finds
+- `security-and-hardening` — when step 3 finds
   something and you need the threat model behind it
-- [critical-thinking](../critical-thinking/SKILL.md) — for the fit question, where
+- `critical-thinking` — for the fit question, where
   the answer is a judgement rather than a lookup
-- [risk-analysis](../risk-analysis/SKILL.md) — when the adoption decision needs a
+- `risk-analysis` — when the adoption decision needs a
   probability and impact rather than a yes or no
 
 ## Would Revise If

@@ -11,13 +11,14 @@ managers, prompts, agents, MCP servers, or hooks.
 
 ## Run The Assessment
 
-Resolve `<plugin-root>` to the installed ONE package, or the explicitly selected
-canonical checkout. The [bundled analyzer](../../scripts/assess-brain.cjs) is
-relative to this skill's actual location, not the assessed project's working
-directory. Resolve the command to an absolute path before running it.
+Resolve `<skill-root>` to this skill's actual location in the installed ONE
+package or the explicitly selected canonical checkout. The
+[bundled analyzer](./scripts/assess-brain.cjs) is relative to that location,
+not the assessed project's working directory. Resolve the command to an
+absolute path before running it.
 
 ```powershell
-node "<plugin-root>\scripts\assess-brain.cjs" --root "<target-root>"
+node "<skill-root>\scripts\assess-brain.cjs" --root "<target-root>"
 ```
 
 Never substitute a target-owned script with the same name for the bundled

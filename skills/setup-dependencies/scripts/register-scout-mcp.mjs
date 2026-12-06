@@ -3,7 +3,7 @@
 /**
  * Register this package's MCP servers with Microsoft Scout.
  *
- * Copilot CLI and VS Code read `plugin.json` -> `mcpServers` directly. Scout does
+ * Copilot CLI and VS Code read the plugin's `mcp.json` directly. Scout does
  * not: it keeps its own registry at ~/.scout/m-mcp-servers.json and ignores the
  * plugin manifest entirely. Without this step Scout loads every skill but none
  * of the servers those skills call, which looks like a broken package rather
@@ -28,7 +28,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PLUGIN_ROOT = resolve(HERE, '..', '..', '..');
-const MANIFEST = join(PLUGIN_ROOT, 'plugin.json');
+const MANIFEST = join(PLUGIN_ROOT, 'mcp.json');
+const LEGACY_MANIFEST = join(PLUGIN_ROOT, 'plugin.json');
 
 const SCOUT_HOME = process.env.ALEX_ACT_ONE_SCOUT_HOME || join(homedir(), '.scout');
 const REGISTRY = join(SCOUT_HOME, 'm-mcp-servers.json');
@@ -44,16 +45,17 @@ function fail(message, code = 1) {
     process.exit(code);
 }
 
-if (!existsSync(MANIFEST)) fail(`Cannot find plugin.json at ${MANIFEST}`);
+const manifestPath = existsSync(MANIFEST) ? MANIFEST : LEGACY_MANIFEST;
+if (!existsSync(manifestPath)) fail(`Cannot find mcp.json or plugin.json at ${PLUGIN_ROOT}`);
 
 let manifestServers;
 try {
-    manifestServers = JSON.parse(readFileSync(MANIFEST, 'utf8')).mcpServers || {};
+    manifestServers = JSON.parse(readFileSync(manifestPath, 'utf8')).mcpServers || {};
 } catch (error) {
-    fail(`plugin.json is not readable as JSON: ${error.message}`);
+    fail(`${manifestPath} is not readable as JSON: ${error.message}`);
 }
 
-if (!Object.keys(manifestServers).length) fail('plugin.json declares no mcpServers.');
+if (!Object.keys(manifestServers).length) fail('No mcpServers declared in mcp.json or plugin.json.');
 
 if (!existsSync(SCOUT_HOME)) {
     const msg = `Microsoft Scout does not appear to be installed (${SCOUT_HOME} not found). Nothing to register.`;
@@ -69,6 +71,7 @@ if (!existsSync(SCOUT_HOME)) {
  */
 function resolveArg(arg) {
     if (typeof arg !== 'string') return arg;
+    if (arg.includes('${PLUGIN_ROOT}')) return arg.split('${PLUGIN_ROOT}').join(PLUGIN_ROOT);
     if (arg.startsWith('-')) return arg;
     if (isAbsolute(arg)) return arg;
     if (!/[\\/]/.test(arg)) return arg;

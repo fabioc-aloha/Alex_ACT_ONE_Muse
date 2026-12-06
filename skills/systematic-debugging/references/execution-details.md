@@ -288,8 +288,8 @@ Bundled in this skill's `references/` directory:
 
 ## Related skills
 
-- [`critical-thinking`](../../critical-thinking/SKILL.md) — alternative hypotheses, evidence quality, falsifiability (composes with Phase 3 hypothesis discipline)
-- [`problem-framing-audit`](../../problem-framing-audit/SKILL.md) — restate the problem before solving (composes with Phase 1)
+- `critical-thinking` — alternative hypotheses, evidence quality, falsifiability (composes with Phase 3 hypothesis discipline)
+- `problem-framing-audit` — restate the problem before solving (composes with Phase 1)
 
 ## Would Revise If
 

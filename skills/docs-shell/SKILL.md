@@ -236,9 +236,9 @@ To adopt: start with [`starter/ADOPTION.md`](starter/ADOPTION.md), choose one st
 - [`references/shell-reference.md`](references/shell-reference.md) — canonical technical reference (manifest schema, theme, path rewriting, optional features, adoption, local rendering, troubleshooting)
 - [`starter`](starter) — the adopter-facing starter kit
 - **Related skills**:
-  - [big-idea](../big-idea/SKILL.md) — how to author `hero.subtitle` copy
-  - [markdown-mermaid](../markdown-mermaid/SKILL.md) — Mermaid authoring rules when a doc contains a `mermaid` block
-  - [svg-banner](../svg-banner/SKILL.md) — branded SVG banner authoring
+  - `big-idea` — how to author `hero.subtitle` copy
+  - `markdown-mermaid` — Mermaid authoring rules when a doc contains a `mermaid` block
+  - `svg-banner` — branded SVG banner authoring
 
 ## Falsifiability
 

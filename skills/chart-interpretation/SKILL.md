@@ -14,8 +14,8 @@ The cardinal rule: **read what the chart says, then read what it doesn't say**.
 The visible data points tell one story; the missing context, truncated axes, and
 suppressed categories tell another.
 
-Composes with [`chart-vocabulary`](../chart-vocabulary/SKILL.md) for chart-type
-knowledge and [`critical-thinking`](../critical-thinking/SKILL.md) for the
+Composes with `chart-vocabulary` for chart-type
+knowledge and `critical-thinking` for the
 evidence-quality and bias checks that Module 4 applies to visuals.
 
 ## Module 1: Chart Type Recognition
@@ -162,7 +162,7 @@ After interpreting, suggest what would strengthen the analysis:
 
 ## Module 9: CSAR Loop Integration
 
-Use the CSAR loop from [`chart-vocabulary`](../chart-vocabulary/SKILL.md) Module 2
+Use the CSAR loop from `chart-vocabulary` Module 2
 for structured chart reading:
 
 | Phase        | Action                                                |
@@ -184,10 +184,10 @@ for structured chart reading:
 
 ## Related Skills
 
-- [`chart-vocabulary`](../chart-vocabulary/SKILL.md) — chart types by communication goal, and the CSAR loop Module 9 uses
-- [`critical-thinking`](../critical-thinking/SKILL.md) — Module 4's deception checks are evidence-quality and bias detection applied to a picture
-- [`flint-chart`](../flint-chart/SKILL.md) — the authoring direction. Read a chart here, make one there
-- [`render-verify`](../render-verify/SKILL.md) — checks a chart *you* rendered says what you meant. This skill reads charts you did not make
+- `chart-vocabulary` — chart types by communication goal, and the CSAR loop Module 9 uses
+- `critical-thinking` — Module 4's deception checks are evidence-quality and bias detection applied to a picture
+- `flint-chart` — the authoring direction. Read a chart here, make one there
+- `render-verify` — checks a chart *you* rendered says what you meant. This skill reads charts you did not make
 
 ## Would Revise If
 

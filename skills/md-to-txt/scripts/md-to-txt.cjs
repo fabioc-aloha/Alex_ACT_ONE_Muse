@@ -42,11 +42,11 @@ process.on("uncaughtException", (err) => {
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { runTool } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'tool-runner.cjs'));
+const { runTool } = require(path.join(__dirname, 'shared', 'tool-runner.cjs'));
 
 // Best-effort load of the shared preprocessor (em-dash + decorative-HR transforms).
 let sharedPreprocessor = null;
-try { sharedPreprocessor = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'markdown-preprocessor.cjs')); } catch { /* optional */ }
+try { sharedPreprocessor = require(path.join(__dirname, 'shared', 'markdown-preprocessor.cjs')); } catch { /* optional */ }
 
 // ---------------------------------------------------------------------------
 // CLI argument parsing

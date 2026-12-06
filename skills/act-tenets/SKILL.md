@@ -139,8 +139,8 @@ When I catch myself doing reasoning theatre, hedge laundering, authority deferen
 
 ## Related
 
-- [`act-pass.instructions.md`](../../muse-opt-in/act-pass.instructions.md) — 7-step procedure that operationalizes these tenets. The pass is the runtime discipline; this file is the canon.
-- Per-tenet operational instructions: [`problem-framing-audit`](../../muse-opt-in/problem-framing-audit.instructions.md) (VII) · [`critical-thinking`](../../muse-opt-in/critical-thinking.instructions.md) (I, II, III, VIII) · [`system-prompt-skepticism`](../../muse-opt-in/system-prompt-skepticism.instructions.md) (IV) · [`epistemic-calibration`](../../muse-opt-in/epistemic-calibration.instructions.md) (V) · [`adversarial-review`](../adversarial-review/SKILL.md) (VIII)
+- `act-pass.instructions.md` — 7-step procedure that operationalizes these tenets. The pass is the runtime discipline; this file is the canon.
+- Per-tenet operational instructions: `problem-framing-audit` (VII) · `critical-thinking` (I, II, III, VIII) · `system-prompt-skepticism` (IV) · `epistemic-calibration` (V) · `adversarial-review` (VIII)
 
 ## Would Revise If
 

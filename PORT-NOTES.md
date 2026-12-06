@@ -5,6 +5,61 @@ What changed between the Copilot edition
 Muse edition (`alex-act-one-Muse` v0.1.0). Target host: Muse, Meta's personal
 AI assistant.
 
+## Mirror to flagship 0.11.0 (this edition's v0.5.0, December 2026)
+
+The flagship shipped 0.11.0 on 2026-12-06 (tag `v0.11.0`, commit
+`61cb5740`). Method, same as the 0.10.0 mirror: the flagship delta
+(v0.10.0 to v0.11.0) was classified file by file against this edition:
+copied where this edition held the flagship text verbatim, merged where
+this edition carries Muse-delta rewrites, and skipped where the change
+is Copilot-host machinery. No skill was added or removed; the active set
+stays 61, and the edition parity check reports no undocumented drift.
+The owner directed the full structural sync on 2026-12-06: this edition
+adopts the flagship's named-mention routes and self-contained skill
+folders rather than keeping its repo-relative link model.
+
+Ported:
+
+- **Named-mention routes.** Cross-skill and skill-to-instruction
+  references in skill prose are named mentions, not relative links, as
+  in the flagship (its ADR-040). This edition's `muse-opt-in` and
+  `prompts` references were unwrapped the same way. Prompt-to-owner
+  links (`prompts/` to `skills/`) stay, as upstream. The four
+  activation-routing tests were ported to the flagship's name-based
+  contract, including `<skill-root>` bundled-executable guidance for
+  `assess-brain` and `compile-brain` (the bundled analyzer and scaffold
+  are now the documented routes; the root copies remain as the canonical
+  sources the vendoring sync checks against).
+- **Self-contained skills.** The document converters and
+  `setup-dependencies` bundle the shared runtime modules they load under
+  their own `scripts/shared/`; `setup-dependencies` also bundles
+  `process-launch.mjs`, `compile-brain` bundles the scaffold command,
+  and `meditation` bundles the link checker (flagship ADR-041). The
+  vendored copies are byte-identical to this edition's root
+  `scripts/shared/` sources, verified by the ported
+  `scripts/sync-skill-vendored.mjs` (all 73 copies match) and by
+  `tests/skill-self-containment.test.mjs`. The flagship's bundled script
+  references arrived with this mirror too: the assess-brain analyzer in
+  `assess-brain`, and the git-auth and session-artifact checkers in
+  `project-status`. The `bootstrap-project` copy stays excluded with
+  its skill.
+- **Flint showcase artifacts.** The editorial gallery and interaction
+  lab HTML resources were refreshed by copy; the only change is the
+  `plugin.json` provenance digest from the flagship's manifest
+  migration.
+- **Steward retirement.** Already reflected here: this edition's
+  HANDOFF points at the flagship's decision register (ADR-001 to
+  ADR-041) and records Steward's archival. No files changed for this
+  mirror.
+
+Skipped as Copilot-host machinery: the Agent Plugins 1.0 `plugin.json`
+format and root `mcp.json` (this edition keeps its own manifest pair),
+the Mall release payload under `package/`, `install-and-check.ps1`
+changes (not shipped here, as before), the flagship's
+`build-plugin-package.mjs` and `update-docs.mjs` changes, and the
+flagship README and docs restructure (this edition's README keeps its
+own layout; the version map gained the v0.5.0 row).
+
 ## Mirror to flagship 0.10.0 (this edition's v0.4.0, November 2026)
 
 The flagship shipped 0.10.0 on 2026-11-25 (tag `v0.10.0`, commit

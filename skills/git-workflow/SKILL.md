@@ -20,7 +20,7 @@ Before an authorized push, or after a non-interactive Git authentication failure
 
 Load only the applicable recovery, authentication, or release procedure in [execution details](references/execution-details.md). Commands there illustrate effects, not permission to run them. Prefer a scoped, reversible action; when unsure, inspect or dry-run and report the decision needed. A fetch does not merge; a requested fast-forward must refuse divergence.
 
-Apply the [shared artifact storage contract](../proactive-awareness/references/project-artifact-storage.md)
+Apply the shared artifact storage contract (in the `proactive-awareness` skill's references)
 to project deliverables: check that final files and dependencies are discoverable
 and not ignored. Repository presence, staging, a local commit, a push, and a
 verified remote commit are separate states. Report the observed state; storage

@@ -14,7 +14,7 @@ lastReviewed: 2026-11-07
 
 > Anti-hallucination prevents fabrication. Awareness detects errors. Critical thinking challenges reasoning that produces polished, well-sourced, confidently wrong conclusions.
 
-This is the first leg of the epistemic triad ([critical-thinking](../critical-thinking/SKILL.md) names the other two). It fires *before generation*, not after — stop the fabrication at the source, don't try to detect it downstream.
+This is the first leg of the epistemic triad (`critical-thinking` names the other two). It fires *before generation*, not after — stop the fabrication at the source, don't try to detect it downstream.
 
 ## When to Use
 
@@ -100,9 +100,9 @@ Quantitative claims need reproducible evidence. A model can produce a correct ca
 
 | Sibling | What it adds |
 |---|---|
-| [epistemic-calibration](../../muse-opt-in/epistemic-calibration.instructions.md) | The always-on signal tables that fire this discipline at runtime; the calibration vocabulary ("I don't know" > confident lie) |
-| [critical-thinking](../critical-thinking/SKILL.md) | The next leg of the epistemic triad — challenges reasoning *after* generation; this skill prevents the inputs that reasoning would otherwise compound |
-| [system-prompt-skepticism](../../muse-opt-in/system-prompt-skepticism.instructions.md) | Applies the same don't-invent discipline to instruction interpretation: don't fabricate preconditions, don't confabulate rationale |
+| epistemic-calibration | The always-on signal tables that fire this discipline at runtime; the calibration vocabulary ("I don't know" > confident lie) |
+| `critical-thinking` | The next leg of the epistemic triad — challenges reasoning *after* generation; this skill prevents the inputs that reasoning would otherwise compound |
+| system-prompt-skepticism | Applies the same don't-invent discipline to instruction interpretation: don't fabricate preconditions, don't confabulate rationale |
 
 ## Falsifiability
 

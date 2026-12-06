@@ -28,7 +28,7 @@ deepest-worked case because this plugin produces them, and their catalog is the
 longest; a shorter general catalog follows it.
 
 For project deliverables, apply the
-[shared storage contract](../proactive-awareness/references/project-artifact-storage.md):
+shared storage contract (in the `proactive-awareness` skill's references):
 inspect the final repository copy and its resources, not only a temporary
 preview or MCP display. Preserve required supporting sources and report blocked
 delivery explicitly. This check grants no relocation or publication authority.
@@ -65,7 +65,7 @@ claim; a displayed preview or tool reply is not file delivery.
 
 - When requested interaction behavior or state changes: if gesture and reset
   acceptance is not already defined, load and follow
-  [flint-interactions](../flint-interactions/SKILL.md). Otherwise apply the
+  `flint-interactions`. Otherwise apply the
   existing acceptance; do not reload that owner. This skill owns visual/data
   checks, not a second interaction procedure; a valid spec, screenshot, or
   accepted display call does not prove behavior.
@@ -143,7 +143,7 @@ Steps 1 through 3 assume a rendered artifact that a browser can open. An ASCII
 chart has no such artifact: the text in the code fence is both the source and
 the render, so there is nothing to screenshot and no console to read.
 
-For ASCII, substitute [`ascii-chart`](../ascii-chart/SKILL.md) Module 5, the
+For ASCII, substitute `ascii-chart` Module 5, the
 alignment QA loop. It covers the same ground for a character grid: validate
 every line against the width constant, verify borders and padding by counting
 characters rather than eyeballing them, and re-check after each fix. That is
@@ -401,13 +401,13 @@ verified.
 
 ## Related skills
 
-- [`chart-big-idea`](../chart-big-idea/SKILL.md) — Step 0.5 earn-a-figure gate + Step 4.5 focus discipline. Framing side of the same discipline.
-- [`chart-vocabulary`](../chart-vocabulary/SKILL.md) — Module 2 CSAR evaluation loop asks *did the AI pick the right chart family*. This skill's Prose-coupling check asks *did the render match the message*. Both fire on an AI-generated chart; different failure modes.
-- [`flint-chart`](../flint-chart/SKILL.md) — spec authoring and delivery. For print output, see the [publication preset](../flint-chart/references/publication-preset.md) and verify the rendered artifact.
-- [`print-svg-style-guide`](../print-svg-style-guide/SKILL.md) — the visual grammar the shipped SVG obeys. The failure-catalog entries in this skill fire when that grammar is violated.
-- [`figure-generator`](../figure-generator/SKILL.md) — where the "fix in the generator, never in the SVG" rule for the SVG XML invalid catalog entry lives.
-- [`corpus-qa-sweep`](../corpus-qa-sweep/SKILL.md) — the corpus-scale companion. That skill sweeps every item against machine-checkable invariants and triages the flags; this one judges a single artifact against the failure catalog. Sweep to find candidates, then verify one.
-- [`annotate-screenshot`](../annotate-screenshot/SKILL.md) — inherits Step 2's open-and-read discipline for a different output. Where this skill judges whether a render says what it should, that one marks the answer onto the image, and its own failures (a badge covering the feature it points at, a clipped caption) are only visible by rendering and looking.
+- `chart-big-idea` — Step 0.5 earn-a-figure gate + Step 4.5 focus discipline. Framing side of the same discipline.
+- `chart-vocabulary` — Module 2 CSAR evaluation loop asks *did the AI pick the right chart family*. This skill's Prose-coupling check asks *did the render match the message*. Both fire on an AI-generated chart; different failure modes.
+- `flint-chart` — spec authoring and delivery. For print output, see the publication preset and verify the rendered artifact.
+- `print-svg-style-guide` — the visual grammar the shipped SVG obeys. The failure-catalog entries in this skill fire when that grammar is violated.
+- `figure-generator` — where the "fix in the generator, never in the SVG" rule for the SVG XML invalid catalog entry lives.
+- `corpus-qa-sweep` — the corpus-scale companion. That skill sweeps every item against machine-checkable invariants and triages the flags; this one judges a single artifact against the failure catalog. Sweep to find candidates, then verify one.
+- `annotate-screenshot` — inherits Step 2's open-and-read discipline for a different output. Where this skill judges whether a render says what it should, that one marks the answer onto the image, and its own failures (a badge covering the feature it points at, a clipped caption) are only visible by rendering and looking.
 
 ## Would Revise If
 

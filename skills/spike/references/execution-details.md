@@ -7,9 +7,9 @@ Load this when the user says things like "let me try this", "I want to see if X 
 ## When NOT to use this
 
 - The answer is knowable from docs or reading code — just do research, don't build
-- The work is production path — use [plan](../../plan/SKILL.md) instead
+- The work is production path — use `plan` instead
 - The idea is already validated — jump straight to implementation
-- The question is "is this the right problem?" not "is this technically possible?" — use [problem-framing-audit](../../problem-framing-audit/SKILL.md)
+- The question is "is this the right problem?" not "is this technically possible?" — use `problem-framing-audit`
 
 ## Core method
 
@@ -158,9 +158,9 @@ Propose 2-4 candidates as Given/When/Then. Let the user pick.
 
 ## Related
 
-- [plan](../../plan/SKILL.md) — once a spike validates, plan the real build
-- [problem-framing-audit](../../problem-framing-audit/SKILL.md) — frame audit BEFORE spiking; spike answers feasibility, frame answers right-problem
-- [critical-thinking](../../critical-thinking/SKILL.md) — the verdict honesty test (no "it works" without evidence) is critical thinking applied to spikes
+- `plan` — once a spike validates, plan the real build
+- `problem-framing-audit` — frame audit BEFORE spiking; spike answers feasibility, frame answers right-problem
+- `critical-thinking` — the verdict honesty test (no "it works" without evidence) is critical thinking applied to spikes
 
 ## Would Revise If
 

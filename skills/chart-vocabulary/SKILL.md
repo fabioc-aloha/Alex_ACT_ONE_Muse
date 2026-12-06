@@ -12,16 +12,16 @@ This skill is the **selection and evaluation reference**. It sits upstream of th
 
 | Step in the flow | Skill |
 | --- | --- |
-| Frame the Big Idea before authoring | [`chart-big-idea`](../chart-big-idea/SKILL.md) |
+| Frame the Big Idea before authoring | `chart-big-idea` |
 | **Pick the chart family + type** | **this skill** |
-| Author the Flint spec + render | [`flint-chart`](../flint-chart/SKILL.md) |
-| Structural / hand-authored SVG | [`figure-generator`](../figure-generator/SKILL.md) + [`print-svg-style-guide`](../print-svg-style-guide/SKILL.md) |
+| Author the Flint spec + render | `flint-chart` |
+| Structural / hand-authored SVG | `figure-generator` + `print-svg-style-guide` |
 | AI-generated illustration / hero image | Separately configured host image tool; ONE bundles no image-generation provider |
-| Terminal, log, PR comment, or context window | [`ascii-chart`](../ascii-chart/SKILL.md) |
-| Verify after render | [`render-verify`](../render-verify/SKILL.md) |
-| Deliver / browse the gallery | [`docs-shell`](../docs-shell/SKILL.md) |
+| Terminal, log, PR comment, or context window | `ascii-chart` |
+| Verify after render | `render-verify` |
+| Deliver / browse the gallery | `docs-shell` |
 
-Flint's [chart selection reference](../flint-chart/references/chart-selection.md) gives a short route from question to chart family. Use this catalog when that route is too coarse or when hand-authoring a chart. The taxonomy is shared; confirm Flint availability separately in the installed catalog.
+Flint's `chart-selection` reference in the `flint-chart` skill gives a short route from question to chart family. Use this catalog when that route is too coarse or when hand-authoring a chart. The taxonomy is shared; confirm Flint availability separately in the installed catalog.
 
 ## When to Use
 
@@ -143,7 +143,7 @@ chart look authored.
 Theme choice follows technique and audience. It cannot repair a wrong chart
 family or unsupported claim.
 
-When an AI tool generates a chart, evaluate before accepting. Compose with [`render-verify`](../render-verify/SKILL.md)'s Prose-coupling check for a two-layer safety net: CSAR asks *did it pick the right chart family*; render-verify asks *did it render the right message*.
+When an AI tool generates a chart, evaluate before accepting. Compose with `render-verify`'s Prose-coupling check for a two-layer safety net: CSAR asks *did it pick the right chart family*; render-verify asks *did it render the right message*.
 
 | Step | Question | Action |
 | --- | --- | --- |
@@ -245,7 +245,7 @@ Run this algorithm when choosing charts for a dashboard, report, or book figure:
 
 ## Attribution
 
-The chart catalog (Module 1), CSAR loop (Module 2), 5-visual rule (Module 3), gallery references (Module 4), and selection tree (Module 5) are adapted from an earlier visual-vocabulary curriculum, absorbed into this plugin in 2026. Its ASCII delivery lives here as [`ascii-chart`](../ascii-chart/SKILL.md). Its SVG composition patterns (panel primitive, pie sizing, dark-slate palette) are covered by [`print-svg-style-guide`](../print-svg-style-guide/SKILL.md) and [`figure-generator`](../figure-generator/SKILL.md), with print-legibility math and semantic palette colors, so they are not duplicated here.
+The chart catalog (Module 1), CSAR loop (Module 2), 5-visual rule (Module 3), gallery references (Module 4), and selection tree (Module 5) are adapted from an earlier visual-vocabulary curriculum, absorbed into this plugin in 2026. Its ASCII delivery lives here as `ascii-chart`. Its SVG composition patterns (panel primitive, pie sizing, dark-slate palette) are covered by `print-svg-style-guide` and `figure-generator`, with print-legibility math and semantic palette colors, so they are not duplicated here.
 
 FT Visual Vocabulary, Data-to-Viz, Data Viz Catalog, Vega-Lite examples, and Storytelling with Data are cited under their published URLs; this skill is a decision framework built on top of those galleries, not a replacement for them.
 

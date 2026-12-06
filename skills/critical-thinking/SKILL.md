@@ -12,7 +12,7 @@ lastReviewed: 2026-11-07
 - **What this skill uniquely adds**: the Discipline -1 frame audit (Type III error avoidance, symptom→cause reframe, eight step-back checks); the Materiality Gate that rations rigor to decisions that change outcomes; the seven named challenge disciplines with domain worked examples; named cognitive-bias countermeasures; the Devil's Advocate pass with visible output; falsifiability-style "Would revise if" markers. The detailed methods live in this skill's references; the Modes table below is the canonical route to them.
 - **When to load it**: analysis, recommendations, architecture decisions, health/legal/security/financial advice, or any output the user will act on with real consequences. Factual lookups and simple code edits need only the baseline.
 
-Materiality first: trivial mechanical work exits cheaply. For material work, audit the frame before solving. Preserve the [ten-tenet canon](../act-tenets/SKILL.md); a procedure is not a new canon.
+Materiality first: trivial mechanical work exits cheaply. For material work, audit the frame before solving. Preserve the ten-tenet canon; a procedure is not a new canon.
 
 ## Modes
 

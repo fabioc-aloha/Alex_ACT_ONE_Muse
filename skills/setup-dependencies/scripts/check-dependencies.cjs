@@ -21,9 +21,9 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const { TOOLS, MCP_SERVERS, PLUGINS, platformKey, specOf, installMap } = require('../../../scripts/shared/dependencies.cjs');
-const { runtimeRoot, checkRuntime } = require('../../../scripts/shared/runtime-status.cjs');
-const { resolveInvocation } = require('../../../scripts/shared/process-command.cjs');
+const { TOOLS, MCP_SERVERS, PLUGINS, platformKey, specOf, installMap } = require('./shared/dependencies.cjs');
+const { runtimeRoot, checkRuntime } = require('./shared/runtime-status.cjs');
+const { resolveInvocation } = require('./shared/process-command.cjs');
 
 const JSON_OUT = process.argv.includes('--json');
 const PLATFORM_LABEL = { win32: 'Windows', darwin: 'macOS', linux: 'Linux' }[platformKey()];

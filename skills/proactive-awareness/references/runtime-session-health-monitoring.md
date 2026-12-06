@@ -68,7 +68,7 @@ rather than duplicate it. Follow repository write-approval rules.
 Suggest: "A new session can read `HANDOFF.md` at repo root to continue."
 
 An explicit meditation request runs the
-[meditation skill](../../meditation/SKILL.md): recommend improvements grounded
+`meditation` skill: recommend improvements grounded
 in repeated work or concrete failures, then reconcile the project changelog,
 tasks, handoff, and AGENTS continuity routing. Prefer existing skills and
 executable checks over duplicate rules. Local capability creation, broader

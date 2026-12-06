@@ -80,9 +80,9 @@ Markers are not boilerplate — they fire only when the audit produces something
 | Surface | How frame-audit attaches |
 |---|---|
 | [`critical-thinking/SKILL.md`](../SKILL.md) | Inserted as **Discipline -1** before the Materiality Gate; this skill is its detailed body |
-| [`critical-thinking.instructions.md`](../../../muse-opt-in/critical-thinking.instructions.md) | Adds the L1 always-on line: *"Before solving non-trivially, restate the problem in one sentence; if user's framing differs from yours, flag it before proceeding."* |
-| [`act-pass.instructions.md`](../../../muse-opt-in/act-pass.instructions.md) | Step 1 of the 7-step pass *is* the frame audit |
-| [`/problem-framing-audit.prompt.md`](../../../prompts/problem-framing-audit.prompt.md) | User-invokable trigger to force this skill on a stuck problem |
+| `critical-thinking.instructions.md` | Adds the L1 always-on line: *"Before solving non-trivially, restate the problem in one sentence; if user's framing differs from yours, flag it before proceeding."* |
+| `act-pass.instructions.md` | Step 1 of the 7-step pass *is* the frame audit |
+| `/problem-framing-audit.prompt.md` | User-invokable trigger to force this skill on a stuck problem |
 
 ## Background Reading
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { spawn } from 'node:child_process';
-import runtime from '../../../scripts/shared/runtime-status.cjs';
+import runtime from './shared/runtime-status.cjs';
 
 const [route, ...args] = process.argv.slice(2);
 let state;

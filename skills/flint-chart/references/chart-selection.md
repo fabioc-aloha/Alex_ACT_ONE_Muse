@@ -35,7 +35,7 @@ If the required chart framing owner is unavailable, report the missing dependenc
 
 ### 0.2 Question → family → chart
 
-> **Deeper reference**: the [`chart-vocabulary`](../../chart-vocabulary/SKILL.md) skill carries the full 7-goal × ~30-chart catalog, CSAR evaluation loop, override decision table, and 5-visual rule. Reach for it when the 7 rows below aren't enough, when evaluating an AI-suggested chart, or when the artifact will be hand-authored (not rendered via Flint).
+> **Deeper reference**: the `chart-vocabulary` skill carries the full 7-goal × ~30-chart catalog, CSAR evaluation loop, override decision table, and 5-visual rule. Reach for it when the 7 rows below aren't enough, when evaluating an AI-suggested chart, or when the artifact will be hand-authored (not rendered via Flint).
 
 | Analytical question            | Family       | Primary chart                                                                                                     | Alternates                                                                                                                                                                                                                                                                               |
 | ------------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -78,7 +78,7 @@ Recommend the substitute, not the missing chart:
 | Table / Matrix (precise value lookup)                                   | Use a data table (not Flint)                                   | Stephen Few's rule — tables for lookup, graphs for pattern                              |
 
 This table is a **catalog** boundary: Flint does not offer these chart types.
-[`ascii-chart`](../../ascii-chart/SKILL.md) carries a separate **medium** boundary
+`ascii-chart` carries a separate **medium** boundary
 listing forms ASCII cannot carry at all, such as pie, donut, sunburst, violin,
 and streamgraph, because angle and smooth curves need resolution a character
 cell does not have. The two lists barely overlap and are not interchangeable: a
