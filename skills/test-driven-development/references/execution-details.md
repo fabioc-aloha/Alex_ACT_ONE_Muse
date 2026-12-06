@@ -19,7 +19,7 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 **Exceptions (ask the user first):**
 
-- Throwaway prototypes (use [spike](../../spike/SKILL.md) instead)
+- Throwaway prototypes (use `spike` instead)
 - Generated code
 - Configuration files
 
@@ -296,11 +296,11 @@ When dispatching a worker subagent, enforce TDD in the goal:
 
 ### With systematic-debugging
 
-Bug found? Write failing test reproducing it. Follow TDD cycle. The test proves the fix and prevents regression. See [systematic-debugging](../../systematic-debugging/SKILL.md) — never fix bugs without a test.
+Bug found? Write failing test reproducing it. Follow TDD cycle. The test proves the fix and prevents regression. See `systematic-debugging` — never fix bugs without a test.
 
 ### With plan
 
-[plan](../../plan/SKILL.md) calls for TDD per task. Every implementation task in a plan should start with RED.
+`plan` calls for TDD per task. Every implementation task in a plan should start with RED.
 
 ## Testing Anti-Patterns
 
@@ -320,10 +320,10 @@ No exceptions without the user's explicit permission.
 
 ## Related
 
-- [systematic-debugging](../../systematic-debugging/SKILL.md) — bug-found path that produces the failing test
-- [plan](../../plan/SKILL.md) — every plan task should embed RED-GREEN-REFACTOR
-- [spike](../../spike/SKILL.md) — TDD exception lane for throwaway feasibility experiments
-- [code-review](../../code-review/SKILL.md) — post-write companion; TDD is pre-write, code-review is the review gate
+- `systematic-debugging` — bug-found path that produces the failing test
+- `plan` — every plan task should embed RED-GREEN-REFACTOR
+- `spike` — TDD exception lane for throwaway feasibility experiments
+- `code-review` — post-write companion; TDD is pre-write, code-review is the review gate
 
 ## Would Revise If
 

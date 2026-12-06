@@ -77,7 +77,7 @@ A review exists to catch bugs before users do, raise code quality through collab
 - [ ] Public API changes documented
 - [ ] Backward compatibility considered
 - [ ] **Every export is called by production** — grep the consumer code for each exported symbol; an exported function tested by unit tests but never called by production is dead weight that lies about what the system does (often surfaces "the feature is promised in CHANGELOG but never wired"). If the test suite passes but production doesn't import the function, either wire it in or remove it.
-- [ ] **Filter-style guards have test data that exercises them** — a `filter(x => x !== 'local')` on a list with zero `local` entries is unverified; for mutation-testing coverage seed the input. See [mutation-testing](../../mutation-testing/SKILL.md).
+- [ ] **Filter-style guards have test data that exercises them** — a `filter(x => x !== 'local')` on a list with zero `local` entries is unverified; for mutation-testing coverage seed the input. See `mutation-testing`.
 
 ### Architecture
 

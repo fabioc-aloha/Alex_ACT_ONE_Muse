@@ -55,18 +55,18 @@ process.on("uncaughtException", (err) => {
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { runTool } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'tool-runner.cjs'));
-const { resolveLocalImagePath } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'local-image-path.cjs'));
-const { screenExecutableHtml } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'html-screening.cjs'));
+const { runTool } = require(path.join(__dirname, 'shared', 'tool-runner.cjs'));
+const { resolveLocalImagePath } = require(path.join(__dirname, 'shared', 'local-image-path.cjs'));
+const { screenExecutableHtml } = require(path.join(__dirname, 'shared', 'html-screening.cjs'));
 
 // Try to load shared modules
 let sharedPreprocessor, sharedMermaid;
 try {
-  sharedPreprocessor = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'markdown-preprocessor.cjs'));
-  sharedMermaid = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'mermaid-pipeline.cjs'));
+  sharedPreprocessor = require(path.join(__dirname, 'shared', 'markdown-preprocessor.cjs'));
+  sharedMermaid = require(path.join(__dirname, 'shared', 'mermaid-pipeline.cjs'));
 } catch {
   // Fallback: resolve from same directory structure
-  const sharedDir = path.join(__dirname, '..', '..', '..', 'scripts', 'shared');
+  const sharedDir = path.join(__dirname, 'shared');
   if (fs.existsSync(path.join(sharedDir, 'markdown-preprocessor.cjs'))) {
     sharedPreprocessor = require(path.join(sharedDir, 'markdown-preprocessor.cjs'));
     sharedMermaid = require(path.join(sharedDir, 'mermaid-pipeline.cjs'));

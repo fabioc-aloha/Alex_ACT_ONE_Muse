@@ -21,7 +21,7 @@ with room to invent, make reasonable choices and write.
 | Line edit | Work on rhythm, clarity, or diction. Do not change plot, character decisions, or facts to improve a sentence. |
 
 For AI-tell editing or audience copy review alone, use
-[Humanizer](../humanizer/SKILL.md). Do not apply a default editorial voice to
+Humanizer. Do not apply a default editorial voice to
 fiction or smooth away a deliberate choice just because it is unusual.
 
 ## Draft or revise

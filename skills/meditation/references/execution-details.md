@@ -65,7 +65,7 @@ Scan the session honestly:
 - What patterns emerged that weren't already encoded?
 - What would help future sessions?
 
-Load and follow [proactive-awareness](../../proactive-awareness/SKILL.md) for read-only
+Load and follow `proactive-awareness` for read-only
 project recovery, then read the project changelog and relevant existing evidence.
 Recovery itself grants no write permission. Inventory completed changes,
 unresolved tasks, pending approvals, and verification evidence before editing.
@@ -133,9 +133,9 @@ failed deployment may justify a regression test without justifying a new
 deployment skill.
 
 Route local authoring through
-[project-capability-authoring](../../project-capability-authoring/SKILL.md).
+`project-capability-authoring`.
 It previews the skill or script and requires explicit approval before edits.
-Use [compile-brain](../../compile-brain/SKILL.md) when proposing changes to an
+Use `compile-brain` when proposing changes to an
 existing instruction, skill, prompt, or agent. Never edit the installed cache
 as a substitute for the canonical source.
 
@@ -258,12 +258,12 @@ and the missing test rather than reporting that the lesson has been learned.
 After all six steps, including any post-mortem, read back saved records and
 verify local links, task accounting, and applicable repository checks:
 
-- Run the sibling compile-brain link checker over the saved records and
-  resolve every reported miss (resolve the script path against the
-  canonical skill source):
+- Run this skill's bundled link checker over the saved records and resolve
+  every reported miss (resolve the script path against this skill's actual
+  location):
 
   ```bash
-  node ../compile-brain/scripts/check-links.cjs HANDOFF.md TODO.md CHANGELOG.md AGENTS.md
+  node "<skill-root>/scripts/check-links.cjs" HANDOFF.md TODO.md CHANGELOG.md AGENTS.md
   ```
 
 - Reconcile task accounting with counts, not impressions. Count open items
@@ -325,10 +325,10 @@ Cadence is per-project. Adapt or skip based on the work rhythm. Meditation as a 
 
 ## Related
 
-- [/meditate prompt](../../../prompts/meditate.prompt.md) — slash-command entry
-- [session-health-monitoring.instructions.md](../../../muse-opt-in/session-health-monitoring.instructions.md) — session-boundary context recovery and repository handoffs
-- [project-capability-authoring](../../project-capability-authoring/SKILL.md) — approved project-local skills and scripts
-- [compile-brain](../../compile-brain/SKILL.md) — review-first changes to brain artifacts
+- /meditate prompt — slash-command entry
+- session-health-monitoring.instructions.md — session-boundary context recovery and repository handoffs
+- `project-capability-authoring` — approved project-local skills and scripts
+- `compile-brain` — review-first changes to brain artifacts
 
 ## Falsifiability
 

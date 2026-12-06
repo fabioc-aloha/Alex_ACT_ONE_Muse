@@ -192,8 +192,8 @@ If any line fails: identify line number + measured width + content; trim trailin
 
 ## Cross-References
 
-- [`chart-big-idea`](../chart-big-idea/SKILL.md) — the Chart Brief decides whether ASCII is the right delivery target
-- [`chart-vocabulary`](../chart-vocabulary/SKILL.md) — pick the communication goal and chart type before rendering. Module 3's 5-visual rule governs dashboard density here too.
+- `chart-big-idea` — the Chart Brief decides whether ASCII is the right delivery target
+- `chart-vocabulary` — pick the communication goal and chart type before rendering. Module 3's 5-visual rule governs dashboard density here too.
 - [`references/ascii-gallery.md`](references/ascii-gallery.md) — 32 worked forms by seven communication goals, plus a Flint coverage matrix and the forms ASCII cannot carry
-- [`render-verify`](../render-verify/SKILL.md) — steps 4–5 still apply (checking a claim needs no renderer)
-- [`flint-chart`](../flint-chart/SKILL.md) — the upgrade path when ASCII is not enough
+- `render-verify` — steps 4–5 still apply (checking a claim needs no renderer)
+- `flint-chart` — the upgrade path when ASCII is not enough

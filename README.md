@@ -322,7 +322,7 @@ runtime launcher) is preserved for reference.
 - **v0.2.0 curation.** The sixty-skill set was triaged for Muse adoption:
   29 kept unchanged, 23 rewritten as trimmed "Muse delta" skills, 8 archived
   under `archive/host-specific/` (see [Curation](#curation)).
-- **Identity.** `plugin.json` name is `alex-act-one-Muse`, version `0.3.0`,
+- **Identity.** `plugin.json` name is `alex-act-one-Muse`, version `0.5.0`,
   repository `https://github.com/fabioc-aloha/Alex_ACT_ONE_Muse`. Status stays
   `development`.
 - Full change log: [PORT-NOTES.md](PORT-NOTES.md).
@@ -340,6 +340,7 @@ never compared across repos directly. The repo name is spelled
 | v0.2.0 | v0.6.0 | Curation: 29 kept, 23 delta-adapted, 8 archived |
 | v0.3.0 | v0.9.2 | Flint 1.0.1, converter safety, deterministic helpers |
 | v0.4.0 | v0.10.0 | Creative Writing, Flint 1.1.1, artifact storage contract, dependency-block routing |
+| v0.5.0 | v0.11.0 | Named-mention routes (Agent Plugins 1.0), self-contained skills, streamlined install docs |
 
 ## Tests
 

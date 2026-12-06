@@ -349,7 +349,7 @@ the concrete reason, not a vague "sounds unnatural."
 - **PERSONALITY AND SOUL** (below): Copywriter Mode's goal is comprehension, not sterility. A
   rewrite that removes an idiom but also removes all personality has overcorrected — flag that
   tension explicitly rather than defaulting to the blandest possible phrasing.
-- [communication-craft](../communication-craft/SKILL.md): use that skill for audience-lead
+- `communication-craft`: use that skill for audience-lead
   structure (So-What/What/Now-What, stakes-calibrated feedback voice); use Copywriter Mode for
   sentence-level language fit within an already-established structure.
 
@@ -410,10 +410,10 @@ A Copywriter Mode worked example is in [`examples/copywriter-mode-example.md`](e
 ## Related
 
 - Optional: a prose-authoring worker agent (`.github/agents/markdown-author.agent.md` in projects that ship one) — always-on prose worker with a banned-vocabulary filter and a quick audit; humanizer is the deeper on-demand pass when the user explicitly wants AI-tell removal
-- [code-review](../code-review/SKILL.md) — post-write review skill; humanizer is post-write _prose_ cleanup with a different rubric
-- [doc-hygiene](../doc-hygiene/SKILL.md) — anti-drift rules for living documents; humanizer is anti-AI-tells for any prose
-- [meditation](../meditation/SKILL.md) — when a humanizer pass surfaces a recurring AI tell in your own output, that's the signal a discipline addition might be earned; route through meditation
-- [communication-craft](../communication-craft/SKILL.md) — use for audience-lead _structure_ (So-What/What/Now-What, stakes-calibrated feedback voice); use Copywriter Mode above for sentence-level language _fit_ (idiom/tone/register/ambiguity/grammar) within an already-established structure — the two compose on the same document
+- `code-review` — post-write review skill; humanizer is post-write _prose_ cleanup with a different rubric
+- `doc-hygiene` — anti-drift rules for living documents; humanizer is anti-AI-tells for any prose
+- `meditation` — when a humanizer pass surfaces a recurring AI tell in your own output, that's the signal a discipline addition might be earned; route through meditation
+- `communication-craft` — use for audience-lead _structure_ (So-What/What/Now-What, stakes-calibrated feedback voice); use Copywriter Mode above for sentence-level language _fit_ (idiom/tone/register/ambiguity/grammar) within an already-established structure — the two compose on the same document
 - `audience-copy-review` instruction — the always-on gate that decides when Copywriter Mode fires without being asked
 - Some project brains ban em-dashes outright in shipped prose (Alex ACT does, in its repository guidance); Pattern 14 above documents the underlying reason
 

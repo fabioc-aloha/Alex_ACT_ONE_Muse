@@ -10,7 +10,7 @@ Convert a document to another format.
 
 If the generic skill tool is unavailable for a converter, resolve the installed `alex-act-one` root and read the matching `skills/<format>/SKILL.md` directly. Do not declare the converter absent when its installed file exists.
 
-If a missing dependency blocks the requested output, load [Setup Dependencies](../setup-dependencies/SKILL.md#when-another-skill-is-blocked)
+If a missing dependency blocks the requested output, load Setup Dependencies
 with the converter name and its diagnostic. Do not silently substitute a different output.
 
 ## Steps

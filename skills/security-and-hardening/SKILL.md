@@ -371,8 +371,8 @@ After implementing security-relevant code:
 
 ## Related skills
 
-- [`code-review`](../code-review/SKILL.md) — security review is one dimension of comprehensive code review
-- [`deep-review`](../deep-review/SKILL.md) — Skeptic perspective surfaces security issues that single-pass review misses
+- `code-review` — security review is one dimension of comprehensive code review
+- `deep-review` — Skeptic perspective surfaces security issues that single-pass review misses
 
 ## Would Revise If
 

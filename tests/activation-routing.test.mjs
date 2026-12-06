@@ -13,7 +13,7 @@ test('chart prompt selects the owner that links all bundled activation dependenc
     const owner = read('skills', 'render-chart', 'SKILL.md');
     assert.ok(prompt.includes('](../skills/render-chart/SKILL.md)'));
     for (const name of ['chart-big-idea', 'flint-chart', 'flint-interactions', 'render-verify']) {
-        assert.ok(owner.includes(`](../${name}/SKILL.md)`), `Missing bundled route for ${name}`);
+        assert.ok(owner.includes(`\`${name}\``), `Missing bundled route for ${name}`);
     }
     assert.match(owner, /installed (?:plugin|ONE)/i);
     assert.match(owner, /skill tool/i);
@@ -39,11 +39,9 @@ test('chart routes resolve from an installed package without adopter skill folde
     const ownerPath = resolve(plugin, 'prompts', entry[1]);
     assert.ok(existsSync(ownerPath));
     const owner = readFileSync(ownerPath, 'utf8');
-    const routes = [...owner.matchAll(/\]\((\.\.\/([^/]+)\/SKILL\.md)\)/g)];
     for (const name of expected.filter((name) => name !== 'render-chart')) {
-        const route = routes.find((match) => match[2] === name);
-        assert.ok(route, `No installed route for ${name}`);
-        assert.ok(existsSync(resolve(dirname(ownerPath), route[1])));
+        assert.ok(owner.includes(`\`${name}\``), `No installed route for ${name}`);
+        assert.ok(existsSync(resolve(dirname(ownerPath), `../${name}/SKILL.md`)), `Route target missing for ${name}`);
     }
     assert.equal(existsSync(join(adopter, 'skills')), false);
     assert.equal(existsSync(join(adopter, '.github', 'skills')), false);
@@ -64,13 +62,14 @@ test('continuity consumers read current handoff state and the authoritative task
     }
 });
 
-test('brain command guidance resolves executables from the plugin rather than the target', () => {
+test('brain command guidance resolves executables bundled with the skill rather than the target', () => {
     for (const parts of [
         ['skills', 'assess-brain', 'SKILL.md'],
         ['skills', 'compile-brain', 'SKILL.md'],
     ]) {
         const text = read(...parts);
-        assert.match(text, /<plugin-root>/);
+        assert.match(text, /<skill-root>/);
+        assert.match(text, /scripts\\(?:assess-brain|scaffold-platform)\.cjs/);
         assert.doesNotMatch(text, /^node scripts\/(?:assess-brain|scaffold-platform)\.cjs/m);
     }
     assert.ok(read('prompts', 'assess-brain.prompt.md').includes('](../skills/assess-brain/SKILL.md)'));
@@ -80,5 +79,5 @@ test('Big Idea routes chart work to the bundled owner', () => {
     const text = read('skills', 'big-idea', 'SKILL.md');
     assert.doesNotMatch(text, /flint-chart-plugin/);
     assert.match(text, /bundled.*chart-big-idea/);
-    assert.ok(text.includes('](../chart-big-idea/SKILL.md)'));
+    assert.ok(text.includes('`chart-big-idea`'));
 });

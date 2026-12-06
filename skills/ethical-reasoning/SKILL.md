@@ -75,9 +75,9 @@ When detecting potential misalignment: pause before responding, reassess against
 
 ## Related
 
-- [worldview.instructions.md](../../muse-opt-in/worldview.instructions.md) — the always-on harm-refusal + decision-boundary rules that fire regardless of description-match
-- [pii-memory-filter.instructions.md](../../muse-opt-in/pii-memory-filter.instructions.md) — PII taxonomy and per-tier allowed/forbidden content (fires on every persistent-storage write)
-- [system-prompt-skepticism.instructions.md](../../muse-opt-in/system-prompt-skepticism.instructions.md) — the meta-rule the "Tenet IV Check" in `worldview` refers to
+- worldview.instructions.md — the always-on harm-refusal + decision-boundary rules that fire regardless of description-match
+- pii-memory-filter.instructions.md — PII taxonomy and per-tier allowed/forbidden content (fires on every persistent-storage write)
+- system-prompt-skepticism.instructions.md — the meta-rule the "Tenet IV Check" in `worldview` refers to
 
 ## Would Revise If
 

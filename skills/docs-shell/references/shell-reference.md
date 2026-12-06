@@ -165,7 +165,7 @@ A working demo ships in the starter kit at `.github/skills/docs-shell/starter/ex
 
 ### Hero
 
-The hero block sits between the sticky page-title header and the body content. It carries the doc's Big Idea, a one-sentence thesis authored via the [big-idea skill](../../big-idea/SKILL.md).
+The hero block sits between the sticky page-title header and the body content. It carries the doc's Big Idea, a one-sentence thesis authored via the `big-idea` skill.
 
 ```json
 {
@@ -180,7 +180,7 @@ The hero block sits between the sticky page-title header and the body content. I
 |---|---|---|---|
 | `eyebrow` | string | no | Small uppercase pill above the title. Good for chapter numbers, breadcrumbs, or status tags. |
 | `title` | string | yes | Big display heading. Often mirrors `doc.title` but can be shorter. |
-| `subtitle` | string | no | One-sentence Big Idea. Rendered as a smaller `<span>` under the title. Authored per [big-idea skill](../../big-idea/SKILL.md). |
+| `subtitle` | string | no | One-sentence Big Idea. Rendered as a smaller `<span>` under the title. Authored per `big-idea` skill. |
 | `description` | string | no | Optional metadata (provenance, cross-refs, methodology notes). **Not rendered by default since 2026-07-28.** The field survives so adopters can re-enable rendering, and for potential future indexing / search use. To re-enable, uncomment the description-render line in `renderHero()`. |
 
 Two optional hero features have CSS in place but no default renderer:
@@ -434,7 +434,7 @@ The `$comment` fields in the starter manifest walk through every non-obvious cho
 
 Three ways to view the shell locally, in order of least ceremony:
 
-1. **Ask Copilot to open it in the internal browser.** `open_browser_page` launches a Playwright-driven Chromium with `file://` fetches permitted, so the shell renders directly from disk with no server. Documented in the [browser-tools skill](../../../archive/host-specific/browser-tools/SKILL.md).
+1. **Ask Copilot to open it in the internal browser.** `open_browser_page` launches a Playwright-driven Chromium with `file://` fetches permitted, so the shell renders directly from disk with no server. Documented in the browser-tools skill.
 2. **VS Code Simple Browser.** Also allows `file://` fetches. Command palette → `Simple Browser: Show` → paste the `file:///c:/...` URL.
 3. **Local HTTP server.** Required for any external browser (Chrome, Firefox, Edge, Safari) since those block `file://` cross-file fetches for security. Also required for realistic HTTP status codes or service worker behavior.
 
@@ -465,7 +465,7 @@ Deep-link to a specific doc by appending `?area=<id>&doc=<slug>`.
 - [`../SKILL.md`](../SKILL.md) — concise skill body invoked by the parent agent
 - [`../starter/`](../starter) — the complete starter bundle adopters copy
 - Brand palette: define one in your own project and map it through the root manifest theme block
-- Related skill: [big-idea](../../big-idea/SKILL.md) — how to author `hero.subtitle` copy
+- Related skill: `big-idea` — how to author `hero.subtitle` copy
 
 
 <!-- nav-strip -->

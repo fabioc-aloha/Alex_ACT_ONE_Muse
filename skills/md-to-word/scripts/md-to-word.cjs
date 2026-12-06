@@ -61,9 +61,9 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { crc32, inflateSync } = require('node:zlib');
-const { runTool } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'tool-runner.cjs'));
-const { runtimeRoot } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'runtime-status.cjs'));
-const { publishFiles } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'output-publication.cjs'));
+const { runTool } = require(path.join(__dirname, 'shared', 'tool-runner.cjs'));
+const { runtimeRoot } = require(path.join(__dirname, 'shared', 'runtime-status.cjs'));
+const { publishFiles } = require(path.join(__dirname, 'shared', 'output-publication.cjs'));
 
 // ---------------------------------------------------------------------------
 // JSZip loading -- try multiple resolution paths
@@ -76,7 +76,6 @@ try {
   // where setup-dependencies installs it, and it survives plugin updates.
   const fallbackPaths = [
     path.join(runtimeRoot(), 'node_modules', 'jszip'),
-    path.join(__dirname, '..', '..', '..', 'node_modules', 'jszip'), // plugin root
     path.join(__dirname, '..', '..', 'node_modules', 'jszip'),       // heir/node_modules
     path.join(__dirname, 'node_modules', 'jszip'),                   // skill/node_modules
     path.join(process.cwd(), 'node_modules', 'jszip'),               // cwd/node_modules
@@ -93,8 +92,8 @@ try {
 // ---------------------------------------------------------------------------
 // Shared module imports
 // ---------------------------------------------------------------------------
-const { preprocessMarkdown, detectTocMarker, validateHeadingHierarchy, embedLocalImages, validateLinks } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'markdown-preprocessor.cjs'));
-const { findMermaidBlocks, analyzeMermaid, injectPalette } = require(path.join(__dirname, '..', '..', '..', 'scripts', 'shared', 'mermaid-pipeline.cjs'));
+const { preprocessMarkdown, detectTocMarker, validateHeadingHierarchy, embedLocalImages, validateLinks } = require(path.join(__dirname, 'shared', 'markdown-preprocessor.cjs'));
+const { findMermaidBlocks, analyzeMermaid, injectPalette } = require(path.join(__dirname, 'shared', 'mermaid-pipeline.cjs'));
 
 // ---------------------------------------------------------------------------
 // Page Layout Constants (Letter: 8.5"  11", 1" margins)

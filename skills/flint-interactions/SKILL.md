@@ -42,7 +42,7 @@ enough: actual fields, discrete legends, continuous axes, and faceting can
 change whether an interaction is admitted.
 
 If the resource or a required tool is unavailable, report the missing capability.
-If the Flint runtime or its host connection is the blocker, load [Setup Dependencies](../setup-dependencies/SKILL.md#when-another-skill-is-blocked).
+If the Flint runtime or its host connection is the blocker, load Setup Dependencies.
 Do not invent names or silently substitute a static picture for requested
 interactivity. The reviewed interaction workflow targets Vega-Lite;
 do not infer ECharts/Chart.js or static-output parity from successful rendering.
@@ -54,7 +54,7 @@ do not infer ECharts/Chart.js or static-output parity from successful rendering.
 | Reader acts on a chart | `interaction_spec` beside the existing chart input | Interaction guide: preset and validation guidance |
 | Agent supplies emphasis, annotations, ordering, or viewport state | `updates` layers with the full chart input | Interaction guide: chart updates and supported operations |
 | Several charts share a selection | Board `link_spec`, or application linking code only when requested | Board guide: link fields and send/receive behavior |
-| Application reacts to a chart, or a preset cannot express the behavior | Approved project code using `flint-chart/interactive` | [Application integration route](../flint-chart/SKILL.md#runtime-and-project-integration) |
+| Application reacts to a chart, or a preset cannot express the behavior | Approved project code using `flint-chart/interactive` | Application integration route |
 
 For controls that coordinate charts and metrics, use the bundled
 [application state patterns](references/application-state.md).
@@ -109,7 +109,7 @@ static output only as an explicitly described alternative.
 
 ## 5. Exercise behavior and reset
 
-Load and follow [render-verify](../render-verify/SKILL.md) for visual/data checks.
+Load and follow `render-verify` for visual/data checks.
 For themed controls, linked views, filtering, state layers, or narrow boards,
 load [behavioral acceptance](references/behavioral-acceptance.md) before choosing
 the probes. Test rendered affordances and semantic identity, not assumed DOM shape.
@@ -149,7 +149,7 @@ tests expose a gap, or linked/app authority becomes ambiguous.
 ## References
 
 - [Interaction demos and concepts](https://microsoft.github.io/flint-chart/#/interactions)
-- [Flint example and documentation index](../flint-chart/references/flint-language-reference.md#examples-and-documentation)
+- Flint example and documentation index
 
 Live documentation illustrates intent; the installed runtime remains the exact
 language authority. This skill changes neither runtime pins nor installation.

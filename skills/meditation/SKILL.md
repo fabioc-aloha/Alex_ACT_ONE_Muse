@@ -29,7 +29,7 @@ records even when no new skill is justified. With no changed state or worthwhile
 recommendation, make no duplicate entry or timestamp-only edit.
 
 Reconcile relevant artifact locations and indexes under the
-[shared storage contract](../proactive-awareness/references/project-artifact-storage.md)
+shared storage contract (in the `proactive-awareness` skill's references)
 only within the request's approved repository scope. Preserve historical
 reports and frozen evidence as artifacts, not handoff prose. Ask before
 recovering materially uncertain or sensitive external content.
@@ -155,9 +155,9 @@ failed deployment may justify a regression test without justifying a new
 deployment skill.
 
 Route local authoring through
-[project-capability-authoring](../project-capability-authoring/SKILL.md).
+`project-capability-authoring`.
 It previews the skill or script and requires explicit approval before edits.
-Use [compile-brain](../compile-brain/SKILL.md) when proposing changes to an
+Use `compile-brain` when proposing changes to an
 existing instruction, skill, prompt, or agent. Never edit the installed cache
 as a substitute for the canonical source.
 
@@ -349,10 +349,10 @@ Cadence is per-project. Adapt or skip based on the work rhythm. Meditation as a 
 
 ## Related
 
-- [/meditate prompt](../../prompts/meditate.prompt.md) — slash-command entry
-- [session-health-monitoring.instructions.md](../../muse-opt-in/session-health-monitoring.instructions.md) — session-boundary context recovery and repository handoffs
-- [project-capability-authoring](../project-capability-authoring/SKILL.md) — approved project-local skills and scripts
-- [compile-brain](../compile-brain/SKILL.md) — review-first changes to brain artifacts
+- /meditate prompt — slash-command entry
+- session-health-monitoring.instructions.md — session-boundary context recovery and repository handoffs
+- `project-capability-authoring` — approved project-local skills and scripts
+- `compile-brain` — review-first changes to brain artifacts
 
 ## Falsifiability
 

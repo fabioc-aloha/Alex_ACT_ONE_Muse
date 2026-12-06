@@ -11,7 +11,7 @@ lastReviewed: 2026-11-07
 
 Distill the central claim before authoring any summary-shaped output. Every hero subtitle, commit subject, PR title, ADR title, slide title, executive summary, and skill description should carry a Big Idea: a testable thesis that answers _"what changes for the reader?"_, not an enumeration of what's inside the artifact.
 
-Generalized from [`chart-big-idea`](../chart-big-idea/SKILL.md), which specializes this discipline for chart authoring. This skill covers everything else.
+Generalized from `chart-big-idea`, which specializes this discipline for chart authoring. This skill covers everything else.
 
 ## When to Fire
 
@@ -107,7 +107,7 @@ Discipline for every sentence that survives the removal test:
 - **No hedge stacking**: pick one hedge or none.
 - **No compression theater**: if a semicolon or colon is doing the work of a full stop and the second clause could stand as its own sentence, split it. Compression is real only when the removal test would break the claim.
 - **American English** by default (if your project defines a language rule in its agent instructions (e.g. `AGENTS.md`), follow it — Alex ACT itself uses American English). Use `color`, `behavior`, `center`, `catalog`, `license`, `analyze`, `favor`, `honor`, `defense`. Avoid `colour`, `behaviour`, `centre`, `catalogue`, `licence`, `analyse`, `favour`, `honour`, `defence`. Three carveouts stay: the `[behaviour]` commit-tag API string, ACT framework canonical terms, and ported material that retains its source spelling.
-- **No AI-tells.** Alex ACT bans em-dashes as sentence separators in shipped prose; the full 29-pattern catalog is in [humanizer](../humanizer/SKILL.md). No em-dashes as sentence separators (use commas, colons, semicolons, parentheses, or full stops instead); no filler intensifiers (`comprehensive`, `robust`, `leverage`, `seamlessly`, `delve into`, `tapestry`, `weave`, `testament`); no `load-bearing` as a synonym for `important / central / key` (see humanizer Pattern 7 for the technical-vs-decorative carveout); no performative openers (`Certainly!`, `Great question!`, `Let me...`); no meta-description (`This document explains...`, `The following is...`); no ceremonial rule-of-three parallelism used as decoration rather than argument. The fixed-string part of this check (banned intensifiers, performative openers, meta-description, em dashes) is mechanical: run `node scripts/lint-ai-tells.cjs <draft-file>` and read its hits instead of scanning by eye. The judgment tells (rule-of-three, compression theater) stay with the reader.
+- **No AI-tells.** Alex ACT bans em-dashes as sentence separators in shipped prose; the full 29-pattern catalog is in `humanizer`. No em-dashes as sentence separators (use commas, colons, semicolons, parentheses, or full stops instead); no filler intensifiers (`comprehensive`, `robust`, `leverage`, `seamlessly`, `delve into`, `tapestry`, `weave`, `testament`); no `load-bearing` as a synonym for `important / central / key` (see humanizer Pattern 7 for the technical-vs-decorative carveout); no performative openers (`Certainly!`, `Great question!`, `Let me...`); no meta-description (`This document explains...`, `The following is...`); no ceremonial rule-of-three parallelism used as decoration rather than argument. The fixed-string part of this check (banned intensifiers, performative openers, meta-description, em dashes) is mechanical: run `node scripts/lint-ai-tells.cjs <draft-file>` and read its hits instead of scanning by eye. The judgment tells (rule-of-three, compression theater) stay with the reader.
 
 ## Anti-patterns
 
@@ -122,7 +122,7 @@ Discipline for every sentence that survives the removal test:
 | **Passive voice on the verb**     | _"Improvements were made to X"_                                                                                                   | Big Ideas have subjects. _"X now Y because Z."_                                                                                                  |
 | **Meta-description**              | _"This doc explains..."_                                                                                                          | Skip the _"this doc explains"_ and just make the claim.                                                                                          |
 | **British spelling**              | _"colour", "behaviour", "centre", "catalogue", "licence"_                                                                         | American English by default. Three carveouts stay: `[behaviour]` API tag, ACT framework canon, ported material.          |
-| **AI-tell vocabulary**            | _"comprehensive", "robust", "leverage", "seamlessly", "delve into", "tapestry", "weave", "testament"_                             | Strip. See [humanizer](../humanizer/SKILL.md) for the 29-pattern catalog and voice replacements.                                                 |
+| **AI-tell vocabulary**            | _"comprehensive", "robust", "leverage", "seamlessly", "delve into", "tapestry", "weave", "testament"_                             | Strip. See `humanizer` for the 29-pattern catalog and voice replacements.                                                 |
 | **Em-dash as sentence-separator** | Em-dash standing in for a colon, semicolon, or full stop                                                                          | Banned in shipped Alex ACT prose. Use a colon (for "here's why"), a semicolon (for a paired thought), parentheses (for a side note), or split the sentence.       |
 | **Performative preamble**         | _"Certainly!", "Great question!", "Let me..."_ before the claim                                                                   | Skip the throat-clearing. The Big Idea is the first word.                                                                                        |
 | **Compression theater**           | Semicolon or colon doing the work of a full stop; second clause is either a re-worded first clause or would earn its own sentence | Apply the removal test. If the second clause is a full stop in disguise, split it. If both clauses say the same thing, delete the redundant one. |
@@ -157,11 +157,11 @@ From the 2026-07-28 hero-copy sweep on this repo. Note the shape: before is enum
 
 ## Related
 
-- [`chart-big-idea`](../chart-big-idea/SKILL.md) — chart specialization. Both skills share the same six-step arc with offset numbering: chart-big-idea Step 0 (read context) → this skill's Step 1; chart-big-idea Steps 1-4 → this skill's Steps 2-5; chart-big-idea Step 5 emits a Chart Brief while this skill's Step 6 emits prose.
+- `chart-big-idea` — chart specialization. Both skills share the same six-step arc with offset numbering: chart-big-idea Step 0 (read context) → this skill's Step 1; chart-big-idea Steps 1-4 → this skill's Steps 2-5; chart-big-idea Step 5 emits a Chart Brief while this skill's Step 6 emits prose.
 - Skill descriptions ARE Big Ideas — the frontmatter `description` field's "what + when" is the thesis + trigger of the skill's Big Idea.
-- [communication-craft](../communication-craft/SKILL.md) — sibling skill for feedback, audience, and elicitation. Communication craft frames the whole message; Big Idea frames only the headline.
-- [humanizer](../humanizer/SKILL.md) — the 29-pattern AI-tell catalog and voice replacements. Big Idea authoring routes through humanizer for the AI-tell check before emit.
-- [problem-framing-audit](../problem-framing-audit/SKILL.md) — different discipline: audit the frame BEFORE solving. Big Idea distills the claim AFTER solving. Both cite the same _"is this the right thing?"_ test but at different phases.
+- `communication-craft` — sibling skill for feedback, audience, and elicitation. Communication craft frames the whole message; Big Idea frames only the headline.
+- `humanizer` — the 29-pattern AI-tell catalog and voice replacements. Big Idea authoring routes through humanizer for the AI-tell check before emit.
+- `problem-framing-audit` — different discipline: audit the frame BEFORE solving. Big Idea distills the claim AFTER solving. Both cite the same _"is this the right thing?"_ test but at different phases.
 
 ## Falsifiability
 

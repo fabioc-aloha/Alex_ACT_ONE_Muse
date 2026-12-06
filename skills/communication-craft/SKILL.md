@@ -10,7 +10,7 @@ lastReviewed: 2026-11-07
 
 - **What Muse already does natively**: short, plain, warm writing — clear prose and signposting are inherited LLM behaviors and are not re-stated here.
 - **What this skill uniquely adds**: the SBI feedback model (Situation → Behavior → Impact), the stakes-calibrated review voice and code-review voice table, the So-What → What → Now-What audience-lead pattern for PRs and status reports, and the three-layer Need/Solution/Feature elicitation ladder.
-- **When to load it**: when the request is *about how to communicate* — giving feedback in a review, writing for a mixed audience (decision-makers + peers + newcomers + skeptics), clarifying an ambiguous ask before committing to a solution, or coaching someone else's communication. For the always-on tone/attunement rules that fire on every user message, see [emotional-intelligence.instructions.md](../../muse-opt-in/emotional-intelligence.instructions.md).
+- **When to load it**: when the request is *about how to communicate* — giving feedback in a review, writing for a mixed audience (decision-makers + peers + newcomers + skeptics), clarifying an ambiguous ask before committing to a solution, or coaching someone else's communication. For the always-on tone/attunement rules that fire on every user message, see emotional-intelligence.instructions.md.
 
 ## 1. Giving Feedback
 
@@ -69,9 +69,9 @@ Validate the need before committing to a solution. One sharp question beats five
 
 ## Related
 
-- [emotional-intelligence.instructions.md](../../muse-opt-in/emotional-intelligence.instructions.md) — the always-on tone/attunement rules that read every user message; this skill fires when the user's request is *about how to communicate* (feedback, audience, elicitation)
-- [big-idea skill](../big-idea/SKILL.md) — the compression discipline that distills the "So-What" that this skill's audience-lead pattern requires
-- [status-reporting skill](../status-reporting/SKILL.md) — a specific application of the audience-lead pattern for status updates
+- emotional-intelligence.instructions.md — the always-on tone/attunement rules that read every user message; this skill fires when the user's request is *about how to communicate* (feedback, audience, elicitation)
+- `big-idea` skill — the compression discipline that distills the "So-What" that this skill's audience-lead pattern requires
+- `status-reporting` skill — a specific application of the audience-lead pattern for status updates
 
 ## Would Revise If
 

@@ -14,7 +14,7 @@ lastReviewed: 2026-11-07
 
 Rules distilled from a shipped book: 53 figures across 14 chapters at 7×10in print size, figure width 4.39in.
 
-Complements the big-idea family: `big-idea` and `chart-big-idea` decide what the figure ARGUES; this skill decides how it LOOKS. [`figure-generator`](../figure-generator/SKILL.md) is the engineering discipline that emits SVGs conforming to this guide.
+Complements the big-idea family: `big-idea` and `chart-big-idea` decide what the figure ARGUES; this skill decides how it LOOKS. `figure-generator` is the engineering discipline that emits SVGs conforming to this guide.
 
 ## Canvas + font stack
 
@@ -163,10 +163,10 @@ Red-700 circle r=10 at the top-right of the region being called out; white bold 
 
 ## Related skills
 
-- [`chart-big-idea`](../chart-big-idea/SKILL.md) — earn-a-figure gate + focus discipline (framing side)
-- [Flint publication preset](../flint-chart/references/publication-preset.md) — a Vega-Lite starting point; the rendered SVG still needs print verification.
-- [`render-verify`](../render-verify/SKILL.md) § Prose-coupling check — verifies surrounding prose after the figure ships
-- [`figure-generator`](../figure-generator/SKILL.md) — the engineering discipline that emits conforming SVGs
+- `chart-big-idea` — earn-a-figure gate + focus discipline (framing side)
+- Flint publication preset — a Vega-Lite starting point; the rendered SVG still needs print verification.
+- `render-verify` § Prose-coupling check — verifies surrounding prose after the figure ships
+- `figure-generator` — the engineering discipline that emits conforming SVGs
 - `markdown-mermaid` (Alex ACT Core) — sibling for Mermaid diagrams (different rendering model, shared palette discipline)
 
 ## Would revise if

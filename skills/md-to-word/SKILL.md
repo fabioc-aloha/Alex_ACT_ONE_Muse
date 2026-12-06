@@ -8,7 +8,7 @@ lastReviewed: 2026-11-06
 
 # Md To Word
 
-If a missing tool blocks the requested output, load [Setup Dependencies](../setup-dependencies/SKILL.md#when-another-skill-is-blocked).
+If a missing tool blocks the requested output, load Setup Dependencies.
 
 > One command to professional Word documents — diagrams, tables, and formatting done right on first attempt.
 
@@ -469,12 +469,11 @@ console.log(JSON.stringify(['mmdc', 'svgexport'].map(key => d.specOf(d.TOOLS[key
 
 ## For Other Projects
 
-1. Copy `skills/md-to-word/scripts/md-to-word.cjs` to the same relative path in the target project.
-2. Copy the complete `scripts/shared/` directory to the same relative path in the target project. Keep its helpers together, including `process-command.cjs` and `runtime-status.cjs`, so unconditional and transitive imports resolve.
-3. Install prerequisites: Pandoc is required. Mermaid CLI is needed for Mermaid
+1. Copy the complete `skills/md-to-word/scripts/` directory (the converter and its bundled `shared/` helpers) to the same relative path in the target project. Keep the helpers together, including `process-command.cjs` and `runtime-status.cjs`, so unconditional and transitive imports resolve.
+2. Install prerequisites: Pandoc is required. Mermaid CLI is needed for Mermaid
   blocks, and svgexport is needed when converting SVGs without existing PNGs.
   Both renderers need a compatible browser. JSZip is optional for Word formatting.
-4. Run: `node skills/md-to-word/scripts/md-to-word.cjs your-doc.md`.
+3. Run: `node skills/md-to-word/scripts/md-to-word.cjs your-doc.md`.
 
 ---
 

@@ -13,10 +13,10 @@ lastReviewed: 2026-08-18
 - **Load when:** marking up a screenshot, dashboard capture, chart image, or any PNG/JPG whose source resolution you do not control.
 
 Check Pillow in the selected existing Python environment first. If it is missing
-or cannot import, load [Setup Dependencies](../setup-dependencies/SKILL.md#when-another-skill-is-blocked)
+or cannot import, load Setup Dependencies
 with the selected interpreter and diagnostic before attempting annotation.
 
-Not for artifacts you can regenerate. If you own the generator, put the callout in the source and re-render — a vector figure beats any raster markup. See [`figure-generator`](../figure-generator/SKILL.md).
+Not for artifacts you can regenerate. If you own the generator, put the callout in the source and re-render — a vector figure beats any raster markup. See `figure-generator`.
 
 ## Rule 1: fix the resolution before you draw, never after
 
@@ -49,7 +49,7 @@ Calibrate against something the image already states: if a labeled value compute
 
 ## Rule 4: render, then look at it
 
-Annotation defects are invisible in code and obvious in the picture. Open the output every time, per [`render-verify`](../render-verify/SKILL.md):
+Annotation defects are invisible in code and obvious in the picture. Open the output every time, per `render-verify`:
 
 - Does a badge cover the thing it points at?
 - Did an emphasis line obscure the feature being criticized?

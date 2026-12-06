@@ -10,7 +10,7 @@ lastReviewed: 2026-10-02
 
 - **What Muse already does natively**: check a single artifact thoroughly — render it, read it, judge it. What Muse does *not* natively do is scale that judgment across a whole corpus with machine-checkable claims.
 - **What this skill uniquely adds**: the six-step sweep method — instrument the *real* output boundary (not your own logic re-run as oracle), write invariants a machine can check, enumerate from the manifest, sweep every item with bounded waits, triage every flag harness-first, and compare representation-insensitively. The worked example documents the ratio that justifies the triage step: 4 of 6 first-pass findings were the harness, not the product.
-- **When to load it**: a change to a renderer, template, generator, stylesheet, or shared component affects many outputs; someone says "check all the pages", "use more test cases", "make sure there are no surprises", or asks for a pre-release regression pass; a single-sample verification passed and the evidence feels thin; a corpus has grown and nobody knows whether old items still hold. **Do not use this for a single artifact** — one chart, one figure, one report goes to [`render-verify`](../render-verify/SKILL.md). The two compose: sweep to find candidates, then judge one.
+- **When to load it**: a change to a renderer, template, generator, stylesheet, or shared component affects many outputs; someone says "check all the pages", "use more test cases", "make sure there are no surprises", or asks for a pre-release regression pass; a single-sample verification passed and the evidence feels thin; a corpus has grown and nobody knows whether old items still hold. **Do not use this for a single artifact** — one chart, one figure, one report goes to `render-verify`. The two compose: sweep to find candidates, then judge one.
 
 One artifact passing is not evidence that the corpus passes. A renderer change that looks perfect on the page you happened to open will meet content you did not imagine: a doc that is 90% tables, a heading that ends in the word you used as a marker, a version number in the middle of a sentence.
 
@@ -102,9 +102,9 @@ Four of six first-pass findings were the harness. That ratio is the reason Step 
 
 ## Related skills
 
-- [`render-verify`](../render-verify/SKILL.md) — judge one rendered artifact against a failure catalog. Use it on the items this sweep flags.
-- [`docs-shell`](../docs-shell/SKILL.md) — the shell whose manifest enumerates the corpus when sweeping a documentation site.
-- [`figure-generator`](../figure-generator/SKILL.md) — contract tests pinning headline numbers, the same invariant idea applied to one generated figure.
+- `render-verify` — judge one rendered artifact against a failure catalog. Use it on the items this sweep flags.
+- `docs-shell` — the shell whose manifest enumerates the corpus when sweeping a documentation site.
+- `figure-generator` — contract tests pinning headline numbers, the same invariant idea applied to one generated figure.
 
 ## Would Revise If
 

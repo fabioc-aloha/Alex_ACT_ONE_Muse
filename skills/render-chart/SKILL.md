@@ -16,11 +16,11 @@ not relative to the adopter's working directory. An adopter does not need a
 local `skills/` tree. Confirm both the tool lookup and the actual installed
 file before reporting a missing capability or recommending installation.
 
-1. **Load [chart-big-idea](../chart-big-idea/SKILL.md)** and produce a Chart Brief using the resolution rule above. Follow its numbered steps: **Step 0** (read the surrounding docs / prose / ticket / section heading for an existing Big Idea before asking the user anything), Step 1 (draft or elicit the Big Idea — use the 3-question ladder one question at a time if Step 0 didn't surface it), Steps 2–5 (story arc, audience, style stance, Brief). Classify the intent as **explanatory, exploratory, or persuasive**, and record a **theme / tone stance**. **Ask the user the TRADITIONAL vs INNOVATIVE style-stance question explicitly** unless they've already stated a preference. The output is the compact Chart Brief block that Steps 3-6 below consume as their constraint.
+1. **Load `chart-big-idea`** and produce a Chart Brief using the resolution rule above. Follow its numbered steps: **Step 0** (read the surrounding docs / prose / ticket / section heading for an existing Big Idea before asking the user anything), Step 1 (draft or elicit the Big Idea — use the 3-question ladder one question at a time if Step 0 didn't surface it), Steps 2–5 (story arc, audience, style stance, Brief). Classify the intent as **explanatory, exploratory, or persuasive**, and record a **theme / tone stance**. **Ask the user the TRADITIONAL vs INNOVATIVE style-stance question explicitly** unless they've already stated a preference. The output is the compact Chart Brief block that Steps 3-6 below consume as their constraint.
 
    Skip only if the user provided a fully-formed spec, is iterating style/color on an already-chosen chart, or is doing purely exploratory data profiling — see the skill's "When to invoke" section.
 
-2. **Load [flint-chart](../flint-chart/SKILL.md)** using the same resolution rule. If it is genuinely unavailable after checking the installed package, report the exact missing capability and stop.
+2. **Load `flint-chart`** using the same resolution rule. If it is genuinely unavailable after checking the installed package, report the exact missing capability and stop.
 
 3. **Understand the data.** If the user attached a file, read the first ~20 rows to see column names, types, and cardinality. If not, ask for a sample, file path, or paste. Do not chart blind — the skill's "Sanity-read the values first" rule applies.
 
@@ -32,13 +32,13 @@ file before reporting a missing capability or recommending installation.
 
    When the requested experience includes exploration, reader gestures, initial
    emphasis, linked views, or app integration, load and follow
-   [flint-interactions](../flint-interactions/SKILL.md). Reuse the Brief and
+   `flint-interactions`. Reuse the Brief and
    chart input; do not restart framing. Define behavior/reset acceptance before
    validation, then test it after display. Static-only output needs no interaction pass.
 
-7. **Validate, render, and compare.** Follow the [Flint delivery route](../flint-chart/SKILL.md#step-4-validate-then-display) for live charts, boards, static output, and hosts without App UI. Compare the rendered candidates' focal point, reading order, hierarchy, accessibility, and study cost against the Brief.
+7. **Validate, render, and compare.** Follow the Flint delivery route for live charts, boards, static output, and hosts without App UI. Compare the rendered candidates' focal point, reading order, hierarchy, accessibility, and study cost against the Brief.
 
-8. **Verify and iterate — look at what you rendered.** Load [render-verify](../render-verify/SKILL.md) using the same resolution rule. Use the host's built-in browser tools if it has them and they can open the artifact; otherwise the optional `alex-playwright` MCP server. Read console errors _before_ judging the picture, then walk the skill's chart and storytelling checks. Repair visible defects and re-render the smallest responsible layer. Check that the selected picture carries the Brief's Big Idea without relying on surrounding prose to explain what the visual failed to show.
+8. **Verify and iterate — look at what you rendered.** Load `render-verify` using the same resolution rule. Use the host's built-in browser tools if it has them and they can open the artifact; otherwise the optional `alex-playwright` MCP server. Read console errors _before_ judging the picture, then walk the skill's chart and storytelling checks. Repair visible defects and re-render the smallest responsible layer. Check that the selected picture carries the Brief's Big Idea without relying on surrounding prose to explain what the visual failed to show.
 
    **Mandatory** after any post-Flint Vega-Lite edit and before committing generated HTML/SVG/PNG. If you have no way to look at the result, say so in Step 9 rather than implying it was checked.
 

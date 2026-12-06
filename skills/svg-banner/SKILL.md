@@ -43,7 +43,7 @@ Every banner obeys this layout. Only the brand config (colors, mark, labels, wat
 
 Title cap: **32 chars**. Subtitle cap: **80 chars**. Longer inputs are rejected by the script — reflow or abbreviate.
 
-Related design grammar: [`print-svg-style-guide`](../print-svg-style-guide/SKILL.md) covers print-quality figure typography, semantic palette, and composition idioms for book / report figures. Banners are screen-first and share the palette-semantic-role discipline but not the print-legibility gates.
+Related design grammar: `print-svg-style-guide` covers print-quality figure typography, semantic palette, and composition idioms for book / report figures. Banners are screen-first and share the palette-semantic-role discipline but not the print-legibility gates.
 
 ## Brand configuration
 

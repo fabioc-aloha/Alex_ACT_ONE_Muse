@@ -8,7 +8,7 @@ lastReviewed: 2026-11-07
 
 # Docx To Md
 
-If Pandoc is unavailable, load [Setup Dependencies](../setup-dependencies/SKILL.md#when-another-skill-is-blocked).
+If Pandoc is unavailable, load Setup Dependencies.
 
 > Ingest Word documents into your Markdown workflow — clean, linted, version-control ready
 
@@ -273,9 +273,9 @@ checks (heading continuity, footnote sequence, image existence)
 
 ## Related Skills
 
-- [md-to-word](../md-to-word/SKILL.md) - reverse direction (Markdown to Word)
+- `md-to-word` - reverse direction (Markdown to Word)
 - Markdown linting - validate the output with the project's linter; when Core is installed, its `lint-clean-markdown` skill provides author-side guidance
-- [md-to-html](../md-to-html/SKILL.md) - convert result to HTML for web
+- `md-to-html` - convert result to HTML for web
 
 ---
 

@@ -8,7 +8,7 @@ lastReviewed: 2026-05-26
 
 # Html To Md
 
-If Pandoc is unavailable, load [Setup Dependencies](../setup-dependencies/SKILL.md#when-another-skill-is-blocked).
+If Pandoc is unavailable, load Setup Dependencies.
 
 Convert HTML documents to clean Markdown. Strips inline styles, scripts, and tracking pixels while preserving semantic structure.
 
@@ -48,7 +48,7 @@ node skills/html-to-md/scripts/html-to-md.cjs page.html page.md
 
 ## Related
 
-- [docx-to-md](../docx-to-md/SKILL.md) — Word source
+- `docx-to-md` — Word source
 - Markdown linting — clean up the result with the project's linter or the `lint-clean-markdown` skill
 
 ## Would Revise If
