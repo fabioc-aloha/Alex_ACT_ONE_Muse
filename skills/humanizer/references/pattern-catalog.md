@@ -27,6 +27,8 @@ list sound like an argument for significance without telling the reader what
 the coverage established. Keep those distinctions when source independence or
 type matters; otherwise name what a relevant source actually reported.
 
+December 2026 adds a sibling form to the common signs: undue emphasis on identification in primary or tertiary sources, where the sourcing itself is paraded as the point. It is a genre-specific editorial cue, strongest in encyclopedic and profile writing, not a reason to strip legitimate attribution; the Final-output scaffolding note carries the same scoping.
+
 **Before:**
 
 > Her views have been cited in The New York Times, BBC, Financial Times, and The Hindu. She maintains an active social media presence with over 500,000 followers.
@@ -130,7 +132,7 @@ Check the document's purpose first. Placeholders are appropriate in templates an
 
 ### Final-output scaffolding
 
-When auditing or rewriting AI-tell prose, check for unintended model-internal citation fragments (for example, `contentReference` or `turn0search0`), unfilled instructions to add a source or link, and pasted chatbot refusal text such as "As an AI language model". These are cleanup targets when they leak into a deliverable, not authorship tests. In an audit, quote the artifact and ask the author to verify the source or remove the fragment; in a rewrite, repair it only from an approved source. Do not invent a citation or fact. Literal code, documentation about these tokens, quotations, and intentionally blank templates are not findings. Checking whether a citation actually supports a claim is a separate fact-check.
+When auditing or rewriting AI-tell prose, check for unintended model-internal citation fragments (for example, `contentReference` or `turn0search0`), unfilled instructions to add a source or link, and pasted chatbot refusal text such as "As an AI language model", and chatbot communication or editing instructions left inside HTML comments (a December 2026 common sign). These are cleanup targets when they leak into a deliverable, not authorship tests. In an audit, quote the artifact and ask the author to verify the source or remove the fragment; in a rewrite, repair it only from an approved source. Do not invent a citation or fact. Literal code, documentation about these tokens, quotations, and intentionally blank templates are not findings. Checking whether a citation actually supports a claim is a separate fact-check.
 
 **Source-scope note:** Wikipedia's current guide also flags formulaic headings such as "Awards and recognition." This is an encyclopedic-structure cue, not a general prose rule; use it only when the genre and surrounding text make the pattern relevant.
 
@@ -148,6 +150,8 @@ rename a topic in general-purpose prose. Verify factual support separately.
 **Problem:** These words appear far more frequently in post-2023 text. They often co-occur.
 
 **Era note (refreshed 2026-11-24 from Wikipedia):** the overused set shifts by model era. GPT-4 era adds *bolstered*, *meticulous/meticulously*; GPT-4o era adds *align with*, *enhance*, *highlighting*, *showcasing*; the GPT-5 era (mid-2025 on) narrows to *emphasizing*, *enhance*, *highlighting*, *showcasing*, plus the canned notability phrasing of Pattern 2. Newer watch additions: *deep dive*, *robust*. Grok output overuses superficially scientific words (*causal*, *empirical*, *correlate*) and still overuses *underscore* as of 2026. As of October 2026 the most common signs in new AI text are Markdown presence, AI edit summaries, source-availability hedging (Pattern 21), vague association (supplemental pattern), and canned notability emphasis (Pattern 2).
+
+**December 2026 refresh:** the common-signs list now adds undue emphasis on identification in primary/tertiary sources (Pattern 2) and chatbot communication in HTML comments (Final-output scaffolding); Markdown presence is now classed as attempts at Markdown. A December 2026 re-run of Kobak et al.'s excess-vocabulary method on PubMed through 2026 (CantDetect, 2026-12-14) found the known tells falling back: *delves* from 28.7x its trend in 2024 to 2.7x in 2026, *showcasing* and *meticulously* nearly back to trend, while *underscoring* (7.4x to 16.9x) and *highlighting* (2.6x to 4.8x) kept rising and *cautiously*, *incompletely*, *redefines*, and *reframes* entered excess.
 
 **Nuance on "load-bearing":** legitimate as canonical vocabulary in ACT-derived work, where it means "a claim that if wrong would break the argument" (analogous to a load-bearing wall). It becomes an AI-tell in three cases: used as a synonym for "important / key / central / vital" where those simpler words would do, repeated ≥3 times within a single document, or applied to soft nouns (a load-bearing feeling, a load-bearing moment). Heuristic: if "important" or "central" substitutes without loss, it was decorative. Count the repetitions before applying the ≥3 threshold; do not estimate them while reading: `grep -oi 'load-bearing' <file> | wc -l` prints the occurrence count.
 
@@ -249,7 +253,7 @@ when the contrast rules out a plausible alternative the reader needs to know.
 
 ### 14. Em Dash Overuse
 
-**Problem:** Earlier LLM text often overused em dashes (—), but Wikipedia's current guide treats this as a historical indicator. A dash alone is not a finding. Revise only when the punctuation hurts clarity or conflicts with the intended style. A July 2026 study found that of contemporary models only Claude used em dashes more than professional writers, and GPT-5.1 actively suppresses them; AI-generated em dashes also often sit between spaces, contrary to typographic convention.
+**Problem:** Earlier LLM text often overused em dashes (—), but Wikipedia's current guide treats this as a historical indicator (classed with the 2022 to September 2026 era). A dash alone is not a finding. Revise only when the punctuation hurts clarity or conflicts with the intended style. A July 2026 study found that of contemporary models only Claude used em dashes more than professional writers, and GPT-5.1 actively suppresses them; AI-generated em dashes also often sit between spaces, contrary to typographic convention.
 
 > **Note:** Alex ACT bans em-dashes in shipped prose outright. This pattern is relevant when humanizing _third-party_ text that already contains em-dashes, or when reviewing why heir-authored prose felt AI-flavored before the rule was internalized.
 
@@ -345,7 +349,7 @@ when the contrast rules out a plausible alternative the reader needs to know.
 
 **Words to watch:** as of [date], Up to my last training update, While specific details are limited/scarce..., not widely documented in available sources, based on available information, based on publicly available sources, according to available sources, and claims that a source should be treated as X rather than Y
 
-**Problem:** Stock knowledge-cutoff disclaimers are a historical cue. A current concern is an unsupported claim that information is unavailable, followed by speculation about what it "likely" means. A genuine limit in the evidence is not itself a tell; state it plainly and do not fill the gap with a guess.
+**Problem:** Stock knowledge-cutoff disclaimers are a historical cue (Wikipedia's Historical indicators section classes them with the 2022-2023 era). A current concern is an unsupported claim that information is unavailable, followed by speculation about what it "likely" means. A genuine limit in the evidence is not itself a tell; state it plainly and do not fill the gap with a guess.
 
 Phrases such as "based on publicly available sources" can hide what was
 actually checked. Name the source or search scope when it matters; never turn
