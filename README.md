@@ -1,5 +1,7 @@
 # Alex ACT ONE — Muse edition
 
+**[Español](README.es.md)**
+
 ![Alex ACT ONE, Muse edition](assets/banner-muse.svg)
 
 **Your assistant is fast, confident, and too often wrong. Give it a discipline.**
