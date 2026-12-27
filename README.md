@@ -1,6 +1,6 @@
 # Alex ACT ONE — Muse edition
 
-**[Español](README.es.md)**
+**[Español](README.es.md)** · **[Português](README.pt.md)**
 
 ![Alex ACT ONE, Muse edition](assets/banner-muse.svg)
 
