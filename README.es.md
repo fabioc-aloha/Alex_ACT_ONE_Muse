@@ -1,5 +1,7 @@
 # Alex ACT ONE — edición Muse
 
+**[English](README.md)** · **[Español](README.es.md)** · **[Português](README.pt.md)** · **[Deutsch](README.de.md)** · **[Français](README.fr.md)** · **[Italiano](README.it.md)** · **[日本語](README.ja.md)** · **[한국어](README.ko.md)** · **[العربية](README.ar.md)** · **[हिन्दी](README.hi.md)** · **[繁體中文](README.zh-TW.md)**
+
 ![Alex ACT ONE, edición Muse](assets/banner-muse.svg)
 
 **Tu asistente es rápido, seguro de sí mismo, y con demasiada frecuencia se equivoca. Dale una disciplina.**

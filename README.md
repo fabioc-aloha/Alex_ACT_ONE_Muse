@@ -1,6 +1,8 @@
 # Alex ACT ONE — Muse edition
 
-**[Español](README.es.md)** · **[Português](README.pt.md)**
+**[English](README.md)** · **[Español](README.es.md)** · **[Português](README.pt.md)** · **[Deutsch](README.de.md)** · **[Français](README.fr.md)** · **[Italiano](README.it.md)** · **[日本語](README.ja.md)** · **[한국어](README.ko.md)** · **[العربية](README.ar.md)** · **[हिन्दी](README.hi.md)** · **[繁體中文](README.zh-TW.md)**
+
+**Companion project:** [Muse Toolbox](https://github.com/fabioc-aloha/muse-toolbox): a community hub for Muse maintenance rituals, custom connectors, skills, and patterns.
 
 ![Alex ACT ONE, Muse edition](assets/banner-muse.svg)
 
