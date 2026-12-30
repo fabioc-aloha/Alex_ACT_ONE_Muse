@@ -25,7 +25,17 @@ function resolveLocalImagePath(src, sourceDir) {
   if (!local || /[\u0000-\u001f\u007f]/.test(local)) throw new Error(`Invalid local image path: ${src}`);
   const imagePath = path.resolve(sourceDir, local);
   if (!fs.statSync(imagePath).isFile()) throw new Error(`Image destination is not a file: ${src}`);
-  return imagePath;
+  // Containment: the lexical path is not enough, since a symlink inside the
+  // document directory can point outside it. Resolve the real path and
+  // require it to stay inside the document directory's real path. Absolute
+  // references and parent escapes that land outside are rejected here.
+  const realRoot = fs.realpathSync(path.resolve(sourceDir));
+  const realPath = fs.realpathSync(imagePath);
+  const rel = path.relative(realRoot, realPath);
+  if (rel === '..' || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
+    throw new Error(`Image path escapes the document directory: ${src}`);
+  }
+  return realPath;
 }
 
 module.exports = { resolveLocalImagePath };

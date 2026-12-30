@@ -26,15 +26,28 @@ function withRendererBrowser(tool, options) {
     return options;
 }
 
+// Runner defaults when the caller supplies no budget: 120 s timeout, 16 MB maxBuffer.
+const DEFAULT_TIMEOUT_MS = 120000;
+const DEFAULT_MAX_BUFFER = 16 * 1024 * 1024;
+
 function runTool(tool, args, options = {}) {
     options = withRendererBrowser(tool, options);
-    const overrideScript = process.env[envKeyForTool(tool)];
+    const execOptions = {
+        timeout: DEFAULT_TIMEOUT_MS,
+        maxBuffer: DEFAULT_MAX_BUFFER,
+        ...options,
+        shell: false,
+    };
+    // Overrides resolve from the effective environment only: when the caller
+    // supplies options.env, that environment alone decides, never a silent
+    // fall-back to process.env.
+    const overrideScript = (options.env || process.env)[envKeyForTool(tool)];
     if (overrideScript) {
-        return execFileSync(process.execPath, [overrideScript, ...args], { ...options, shell: false });
+        return execFileSync(process.execPath, [overrideScript, ...args], execOptions);
     }
     const invocation = resolveInvocation(tool, args, options);
     try {
-        return execFileSync(invocation.command, invocation.args, { ...options, shell: false });
+        return execFileSync(invocation.command, invocation.args, execOptions);
     } catch (error) {
         if (error && error.code === 'ENOENT') throw new Error(remedyFor(tool));
         throw error;

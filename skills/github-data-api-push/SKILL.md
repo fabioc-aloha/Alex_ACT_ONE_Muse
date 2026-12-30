@@ -27,14 +27,14 @@ A fine-grained token needs **Contents: read and write** on the target repo. A 40
 ```
 GITHUB_TOKEN=<token> node scripts/gh-push.mjs \
   --repo owner/repo --branch feature/x --workdir ./dir \
-  --message "commit message" [--base main] [--force] [--dry-run]
+  --message "commit message" [--base main] [--delete path] [--all-files] [--force] [--dry-run]
 ```
 
-1. **Blobs.** Every file is uploaded with `POST /repos/{o}/{r}/git/blobs` (base64). The local git blob SHA (`sha1("blob <len>\0" + content)`) is asserted against the returned SHA. Uploads run 5 at a time; a file over ~40MB raw is refused — split it first (the API 422s above ~41MB).
+1. **Blobs.** In a git workdir only tracked files (`git ls-files`) are pushed, so an untracked local file cannot be published by accident; `--all-files` overrides. `.env` and `.env.*` files are never pushed. Every pushed file is uploaded with `POST /repos/{o}/{r}/git/blobs` (base64). The local git blob SHA (`sha1("blob <len>\0" + content)`) is asserted against the returned SHA. Uploads run 5 at a time; a file over ~40MB raw is refused — split it first (the API 422s above ~41MB).
 2. **Trees.** Up to ~200 entries go in one tree POST. Past that, trees are built one per directory, bottom-up; a single huge tree POST times out. Empty directories are pruned (the API rejects empty trees, and git cannot store them anyway); file-less directories with children are kept so subtrees link up.
 3. **Replication lag.** Parallel blob uploads can outrun replication: the tree POST may 422 with `"sha" is not a valid blob`. The fix is re-uploading those SHAs and retrying with backoff, not restructuring the push.
 4. **Commit and ref.** `POST /git/commits`, then create or fast-forward the branch ref. `--force` allows a non-fast-forward move; without it the ref update is a plain fast-forward.
-5. **Verify.** Fetch the recursive tree and confirm every local blob SHA is present. A push that ends without this check has not been verified.
+5. **Verify.** Read the branch ref back and confirm it points at the created commit; check the commit's tree and parents, every local blob SHA and mode, and that requested deletes are gone. With `--base`, also confirm untouched base files survived. A failure at this stage is reported as "push applied but verification failed", which is a different problem from a failed push: the branch already moved, so do not retry blindly.
 
 ## Empty repos
 
@@ -58,6 +58,7 @@ The rules below come from production pushes (2026-10-15) where two trees landed 
 
 1. The push script must be **executed, never imported** — importing re-runs the push and creates orphaned commits. It throws on import so the failure is loud.
 2. Symlinks are skipped with a warning, never followed into the tree silently.
-3. `--dry-run` builds blobs and trees and stops before the commit. Use it when validating a new workdir layout.
-4. Never `git push` from the same workdir afterward "to be sure" — two push paths to one branch invite divergent histories. Pick one.
-5. See `references/backup-pattern.md` for the large-backup variant: staging assembly, secrets scan, large-file splitting, and a restore manifest.
+3. `--dry-run` computes the walk, blob hashes, and tree plan locally and stops before any API call. Nothing is transmitted. Use it when validating a new workdir layout.
+4. `--base <branch>` builds the new tree on that branch's current tree (`base_tree`), so files outside the workdir survive, and makes the base commit the parent. `--delete <path>` (repeatable) removes a path explicitly and is verified afterward. Without `--base` the push replaces the branch tree wholesale and prints a warning saying so.
+5. Never `git push` from the same workdir afterward "to be sure": two push paths to one branch invite divergent histories. Pick one.
+6. See `references/backup-pattern.md` for the large-backup variant: staging assembly, secrets scan, large-file splitting, and a restore manifest.

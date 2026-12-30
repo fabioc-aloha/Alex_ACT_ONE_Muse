@@ -165,7 +165,7 @@ for (const html of ['<script>/* review */</script>', '<img src="x" onerror="revi
     });
 }
 
-test('email preserves ordinary Unicode headers and escaped literal HTML', t => {
+test('email encodes ordinary Unicode headers and preserves escaped literal HTML', t => {
     const root = fixture(t);
     const source = path.join(root, 'source.md');
     const output = path.join(root, 'output.eml');
@@ -174,7 +174,9 @@ test('email preserves ordinary Unicode headers and escaped literal HTML', t => {
     fs.writeFileSync(hook, "require('node:fs').writeFileSync(process.argv[process.argv.indexOf('-o')+1],'<p><code>&lt;script&gt;</code></p>');");
     const result = convert(root, 'md-to-eml', [source, output], { ACT_TOOL_PANDOC: hook });
     assert.equal(result.status, 0, result.stderr);
-    assert.match(fs.readFileSync(output, 'utf8'), /Subject: Caf\u00e9\r\n/);
+    // Non-ASCII subjects are emitted as RFC 2047 encoded words (Minor 4 fix);
+    // Q2Fmw6k= is the base64 of the UTF-8 bytes of the original subject.
+    assert.match(fs.readFileSync(output, 'utf8'), /Subject: =\?UTF-8\?B\?Q2Fmw6k=\?=\r\n/);
 });
 
 for (const content of ['> ~~~markdown\n> ![Example](missing.png)\n> ~~~\n',

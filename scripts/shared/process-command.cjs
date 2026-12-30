@@ -1,7 +1,7 @@
 'use strict';
 
 const { spawnSync } = require('node:child_process');
-const { existsSync, readFileSync } = require('node:fs');
+const { existsSync, readFileSync, realpathSync, statSync } = require('node:fs');
 const { basename, dirname, isAbsolute, join, relative, resolve, sep } = require('node:path');
 const { TOOLS } = require('./dependencies.cjs');
 
@@ -16,9 +16,6 @@ function resolveWindowsCommand(command, {
     const key = JSON.stringify([command, resolve(cwd), environment.PATH, environment.PATHEXT]);
     let cache = commandCaches.get(locate);
     if (!cache) { cache = new Map(); commandCaches.set(locate, cache); }
-    const cached = cache.get(key);
-    if (cached && existsSync(cached)) return cached;
-    cache.delete(key);
     const result = locate('where.exe', [command], {
         cwd, env, encoding: 'utf8', shell: false, windowsHide: true, timeout: LOOKUP_TIMEOUT_MS,
     });
@@ -28,10 +25,14 @@ function resolveWindowsCommand(command, {
     }
     if (result.status !== 0) return command;
     const candidates = String(result.stdout || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-    const selected = candidates.find(file => /\.cmd$/i.test(file)) ||
-        candidates.find(file => /\.exe$/i.test(file)) ||
-        candidates.find(file => /\.bat$/i.test(file)) || candidates[0];
-    if (selected) cache.set(key, selected);
+    // Selection follows the where.exe result order: the first hit wins, as the
+    // shell would resolve it. The cache is keyed on that ordered list and the
+    // list is re-fetched on every call, so a newly installed higher-priority
+    // candidate replaces the cached pick instead of being masked by it.
+    const cached = cache.get(key);
+    if (cached && cached.candidates.join('\n') === candidates.join('\n')) return cached.selected;
+    const selected = candidates[0];
+    if (selected) cache.set(key, { candidates, selected });
     return selected || command;
 }
 
@@ -41,6 +42,8 @@ function resolveInvocation(command, args, options = {}, {
     fileExists = existsSync,
     prefixProbe = spawnSync,
     readMetadata = file => JSON.parse(readFileSync(file, 'utf8')),
+    realpathOf = file => realpathSync(file),
+    fileStat = file => statSync(file),
 } = {}) {
     const resolved = resolveWindowsCommand(command, { platform, locate, cwd: options.cwd, env: options.env });
     if (platform !== 'win32' || !/\.(?:cmd|bat|ps1)$/i.test(resolved)) {
@@ -85,7 +88,25 @@ function resolveInvocation(command, args, options = {}, {
         throw new Error(`${name} package bin escapes outside its package`);
     }
     if (!fileExists(entrypoint)) throw new Error(`${name} package bin is missing: ${entrypoint}`);
-    return { command: process.execPath, args: [entrypoint, ...args] };
+    // The lexical check above is not containment: a symlink or junction inside
+    // the package can point outside it. Resolve the real path and require it
+    // to stay inside the package's real directory, as a regular file.
+    let realEntrypoint;
+    let realDirectory;
+    try {
+        realEntrypoint = realpathOf(entrypoint);
+        realDirectory = realpathOf(directory);
+    } catch {
+        throw new Error(`${name} package bin is missing: ${entrypoint}`);
+    }
+    const realLocation = relative(realDirectory, realEntrypoint);
+    if (!realLocation || realLocation === '..' || realLocation.startsWith('..' + sep) || isAbsolute(realLocation)) {
+        throw new Error(`${name} package bin escapes outside its package (real path)`);
+    }
+    if (!fileStat(realEntrypoint).isFile()) {
+        throw new Error(`${name} package bin is not a regular file: ${entrypoint}`);
+    }
+    return { command: process.execPath, args: [realEntrypoint, ...args] };
 }
 
 module.exports = { resolveWindowsCommand, resolveInvocation };

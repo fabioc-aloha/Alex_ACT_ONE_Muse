@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
-import { dirname, isAbsolute, join, resolve } from 'node:path';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
@@ -24,8 +24,9 @@ function emit(report, exitCode) {
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
   } else {
     console.log(`docs-shell audit: ${report.status}`);
-    console.log(`Shell: ${report.shell}`);
-    console.log(`Manifest: ${report.manifest}`);
+    if (report.error) console.log(`Error: ${report.error}`);
+    console.log(`Shell: ${report.shell ?? '(not resolved)'}`);
+    console.log(`Manifest: ${report.manifest ?? '(not resolved)'}`);
     for (const check of report.required ?? []) {
       console.log(`${check.pass ? 'PASS' : 'FAIL'}  ${check.id}: ${check.detail}`);
     }
@@ -71,10 +72,25 @@ if (invalidArgs || !shellArg) {
       fail(`Could not read shell contract: ${error.message}`);
     }
 
-    if (manifest) {
+    if (manifest !== undefined
+      && (manifest === null || typeof manifest !== 'object' || Array.isArray(manifest))) {
+      fail(`Manifest must be a JSON object, got ${manifest === null ? 'null' : Array.isArray(manifest) ? 'array' : typeof manifest}: ${manifestPath}`);
+    } else if (manifest) {
       const shellRoot = dirname(shellPath);
       const areas = Array.isArray(manifest.areas) ? manifest.areas : [];
+      // M6b: null or non-object area/doc members are a structured error,
+      // never a stack trace from a property read deep in the audit.
+      const badArea = areas.find((area) => !area || typeof area !== 'object' || Array.isArray(area));
+      if (badArea !== undefined) {
+        fail('Manifest areas must be objects; found a null or non-object area member');
+        process.exit(1);
+      }
       const docs = areas.flatMap((area) => Array.isArray(area.docs) ? area.docs : []);
+      const badDoc = docs.find((doc) => !doc || typeof doc !== 'object' || Array.isArray(doc));
+      if (badDoc !== undefined) {
+        fail('Manifest docs must be objects; found a null or non-object doc member');
+        process.exit(1);
+      }
       const required = [];
       const check = (id, pass, detail) => required.push({ id, pass: Boolean(pass), detail });
 
@@ -112,7 +128,12 @@ if (invalidArgs || !shellArg) {
         for (const source of sources) {
           if (typeof source !== 'string' || !source.trim()) continue;
           const target = isAbsolute(source) ? source : resolve(shellRoot, source);
-          if (!existsSync(target)) missingSources.push(`${doc.id ?? '(unnamed)'}: ${source}`);
+          const relToRoot = relative(projectRoot, target);
+          if (relToRoot === '..' || relToRoot.startsWith(`..${sep}`) || isAbsolute(relToRoot)) {
+            missingSources.push(`${doc.id ?? '(unnamed)'}: ${source} (outside project root)`);
+          } else if (!existsSync(target) || !statSync(target).isFile()) {
+            missingSources.push(`${doc.id ?? '(unnamed)'}: ${source} (missing or not a regular file)`);
+          }
         }
       }
       check('manifest-sources-exist', missingSources.length === 0,
@@ -120,10 +141,18 @@ if (invalidArgs || !shellArg) {
 
       // These are source-level capability checks, not an HTML parser. Keep each
       // pattern tied to one observable contract and backed by a regression fixture.
-      check('sanitized-markdown', /DOMPurify\.sanitize\s*\(/.test(shell),
-        'rendered Markdown passes through DOMPurify');
-      check('strict-mermaid', /securityLevel:\s*['"]strict['"]/.test(shell),
-        'Mermaid uses strict security mode');
+      // Their details say "signal, not proof" in every output: a regex hit in
+      // the shell source does not establish the runtime behavior it points at.
+      const sanitizedSignal = /DOMPurify\.sanitize\s*\(/.test(shell);
+      check('sanitized-markdown', sanitizedSignal,
+        sanitizedSignal
+          ? 'source-level signal, not proof: a DOMPurify.sanitize call appears in the shell source; the render path itself is not verified'
+          : 'source-level signal, not proof: no DOMPurify.sanitize call found in the shell source; the render path itself is not verified');
+      const mermaidSignal = /securityLevel:\s*['"]strict['"]/.test(shell);
+      check('strict-mermaid', mermaidSignal,
+        mermaidSignal
+          ? 'source-level signal, not proof: a strict securityLevel literal appears in the shell source; the Mermaid configuration actually applied is not verified'
+          : 'source-level signal, not proof: no strict securityLevel literal found in the shell source; the Mermaid configuration actually applied is not verified');
 
       const externalTags = [
         ...shell.matchAll(/<(?:link|script)\b[^>]+(?:href|src)="https:\/\/[^>]+>/gi),
@@ -132,7 +161,9 @@ if (invalidArgs || !shellArg) {
       const unpinned = externalTags.filter((tag) => !/integrity=(?:"sha384-[^"]+"|'sha384-[^']+')/.test(tag)
         || !/crossorigin=(?:"anonymous"|'anonymous')/.test(tag));
       check('integrity-pinned-cdn', unpinned.length === 0,
-        externalTags.length === 0 ? 'no external CDN assets' : `${externalTags.length - unpinned.length}/${externalTags.length} external assets pinned`);
+        externalTags.length === 0
+          ? 'source-level signal, not proof: no external CDN assets found in the shell source'
+          : `source-level signal, not proof: ${externalTags.length - unpinned.length}/${externalTags.length} external assets carry integrity and crossorigin attributes in the source; hash correctness is not verified`);
 
       check('mobile-horizontal-nav', /@media \(max-width: 700px\)[\s\S]*?overflow-x:\s*auto/.test(shell),
         'compact navigation scrolls horizontally');
@@ -146,7 +177,7 @@ if (invalidArgs || !shellArg) {
         for (const source of Array.isArray(doc.sources) ? doc.sources : []) {
           if (!/\.html$/i.test(source)) continue;
           const htmlPath = isAbsolute(source) ? source : resolve(shellRoot, source);
-          if (!existsSync(htmlPath)) continue;
+          if (!existsSync(htmlPath) || !statSync(htmlPath).isFile()) continue;
           const html = readFileSync(htmlPath, 'utf8');
           const dependencies = [
             ...html.matchAll(/<(?:script|link|img)\b[^>]+(?:src|href)="([^"]+)"/gi),
@@ -189,7 +220,7 @@ if (invalidArgs || !shellArg) {
       const quickJumpCount = areas.reduce((sum, area) => sum + (Array.isArray(area.quickJumps) ? area.quickJumps.length : 0), 0);
       const reportNavigation = htmlDocs.some((doc) => doc.sources.some((source) => {
         const htmlPath = isAbsolute(source) ? source : resolve(shellRoot, source);
-        return existsSync(htmlPath) && /report-topnav\.js/.test(readFileSync(htmlPath, 'utf8'));
+        return existsSync(htmlPath) && statSync(htmlPath).isFile() && /report-topnav\.js/.test(readFileSync(htmlPath, 'utf8'));
       }));
 
       const canonicalShell = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'starter', 'index.html');

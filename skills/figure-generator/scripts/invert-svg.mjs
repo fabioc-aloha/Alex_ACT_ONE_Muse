@@ -58,9 +58,9 @@ function parseArgs(argv) {
 
 function parseAttrs(tagText) {
   const attrs = {};
-  const pattern = /([\w-]+)\s*=\s*"([^"]*)"/g;
+  const pattern = /([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
   let match;
-  while ((match = pattern.exec(tagText)) !== null) attrs[match[1]] = match[2];
+  while ((match = pattern.exec(tagText)) !== null) attrs[match[1]] = match[2] ?? match[3];
   return attrs;
 }
 
@@ -78,6 +78,7 @@ function extractElements(svg) {
   const texts = [];
   const lines = [];
   const points = [];
+  let dropped = 0;
   let match;
 
   const textPattern = /<text\b([^>]*)>([\s\S]*?)<\/text>/g;
@@ -108,7 +109,10 @@ function extractElements(svg) {
   while ((match = circlePattern.exec(svg)) !== null) {
     const attrs = parseAttrs(match[1]);
     if (attrs.cx !== undefined && attrs.cy !== undefined) {
-      points.push({ kind: "circle", x: Number(attrs.cx), y: Number(attrs.cy) });
+      const x = Number(attrs.cx);
+      const y = Number(attrs.cy);
+      if (Number.isFinite(x) && Number.isFinite(y)) points.push({ kind: "circle", x, y });
+      else dropped += 1;
     }
   }
 
@@ -116,14 +120,20 @@ function extractElements(svg) {
   while ((match = polyPattern.exec(svg)) !== null) {
     const attrs = parseAttrs(match[1]);
     if (!attrs.points) continue;
-    const pairs = attrs.points.trim().split(/\s+/);
-    for (const pair of pairs) {
-      const [x, y] = pair.split(",").map(Number);
+    // Coordinate lists may separate x and y with commas, whitespace, or both
+    // ("10,20 30,40", "10 20 30 40", "10, 20"). Tokenize on either and pair
+    // the numbers in order; anything unpairable is counted, never silent.
+    const tokens = attrs.points.trim().split(/[\s,]+/).filter(Boolean);
+    for (let i = 0; i + 1 < tokens.length; i += 2) {
+      const x = Number(tokens[i]);
+      const y = Number(tokens[i + 1]);
       if (Number.isFinite(x) && Number.isFinite(y)) points.push({ kind: "poly", x, y });
+      else dropped += 1;
     }
+    if (tokens.length % 2 === 1) dropped += 1;
   }
 
-  return { texts, lines, points };
+  return { texts, lines, points, dropped };
 }
 
 function tickAnchor(text, lines, axis) {
@@ -197,7 +207,7 @@ function main() {
   }
   if (/\btransform\s*[=:]/i.test(svg)) usageError("unsupported transformed coordinates; flatten the SVG before inversion");
 
-  const { texts, lines, points } = extractElements(svg);
+  const { texts, lines, points, dropped } = extractElements(svg);
   const [tickA, tickB] = findTicks(texts, lines, args.axis, tickValueA, tickValueB);
   if (points.length === 0) usageError("no supported circle or polyline/polygon data points found");
   if (tickA.coord === tickB.coord) usageError("both ticks resolved to the same pixel coordinate; scale is undefined");
@@ -210,6 +220,14 @@ function main() {
     `scale: ${Math.abs(scale)} px per unit (ticks ${tickValueA} @ ${tickA.coord}px, ${tickValueB} @ ${tickB.coord}px, axis ${args.axis})`,
   );
 
+  // Serialize at the precision the user selected: --precision n means n
+  // decimal places; a --grid step is carried at full float precision with
+  // representation noise stripped. On-grid is judged AFTER that rounding, so
+  // a value the serialization would change is reported off-grid, not success.
+  const decimals = args.precision !== undefined ? Number(args.precision) : null;
+  const serialize = (snapped) =>
+    decimals !== null ? Number(snapped.toFixed(decimals)) : Number(snapped.toPrecision(15));
+
   let offGrid = 0;
   const derived = [];
   for (const point of points) {
@@ -217,15 +235,24 @@ function main() {
     const raw = valueAt(pixel);
     const quotient = raw / grid;
     const snapped = Math.round(quotient) * grid;
-    const onGrid = Math.abs(quotient - Math.round(quotient)) < 1e-6;
+    const serialized = serialize(snapped);
+    const onGrid = Math.abs(raw - serialized) <= grid * 1e-6;
     if (!onGrid) offGrid += 1;
-    derived.push(Number(snapped.toFixed(10)));
+    derived.push(serialized);
     console.log(
       `point (${point.x}, ${point.y}) [${point.kind}] -> value ${raw} ${onGrid ? "on-grid" : "OFF-GRID"}`,
     );
   }
 
-  console.log(`inversion: ${points.length} points, ${points.length - offGrid} on-grid, ${offGrid} off-grid (grid step ${grid})`);
+  const circles = points.filter((point) => point.kind === "circle").length;
+  console.log(
+    `inversion: ${points.length} points, ${points.length - offGrid} on-grid, ${offGrid} off-grid (grid step ${grid}), ${dropped} dropped or unparsed`,
+  );
+  if (circles > 0 && circles < points.length) {
+    console.log(
+      `warning: pooled ${circles} circle(s) with ${points.length - circles} polyline/polygon point(s); pooled shapes may include legend or decorative elements, not only data`,
+    );
+  }
 
   if (args.write && offGrid === 0) {
     writeFileSync(args.write, `${JSON.stringify(derived, null, 2)}\n`);

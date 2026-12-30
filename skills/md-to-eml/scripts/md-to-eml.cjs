@@ -275,6 +275,41 @@ function embedImagesAsCid(html, sourceDir) {
 // ---------------------------------------------------------------------------
 // RFC 5322 .eml Generation
 // ---------------------------------------------------------------------------
+
+// Encode a header value for emission: printable ASCII within the line
+// limit passes through; anything else (non-ASCII, over-long) becomes
+// RFC 2047 encoded words, folded at the word boundary.
+function encodeHeaderText(value) {
+  if (/^[\x20-\x7e]*$/.test(value) && value.length <= 78) return value;
+  const chunks = [];
+  let chunk = '';
+  for (const ch of value) {
+    if (Buffer.byteLength(chunk + ch, 'utf8') > 45 && chunk) {
+      chunks.push(chunk);
+      chunk = ch;
+    } else {
+      chunk += ch;
+    }
+  }
+  if (chunk) chunks.push(chunk);
+  return chunks
+    .map((part) => `=?UTF-8?B?${Buffer.from(part, 'utf8').toString('base64')}?=`)
+    .join('\r\n ');
+}
+
+// Build a MIME parameter (name= / filename=) for an attachment filename.
+// Plain printable ASCII without quotes stays a simple quoted string;
+// anything else gets an ASCII fallback plus an RFC 2231 encoded form.
+function mimeParam(attr, filename) {
+  if (/^[\x20-\x7e]+$/.test(filename) && !/["\\]/.test(filename)) {
+    return `${attr}="${filename}"`;
+  }
+  const fallback = filename.replace(/[^\x20-\x7e]/g, '_').replace(/["\\]/g, '_');
+  const encoded = encodeURIComponent(filename)
+    .replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')}`);
+  return `${attr}="${fallback}"; ${attr}*=UTF-8''${encoded}`;
+}
+
 function generateEml(headers, htmlBody, attachments = []) {
   for (const value of Object.values(headers)) validateHeaderValue(value);
   const boundary = `----=_Part_${Date.now()}_${Math.random().toString(36).slice(2)}`;
@@ -284,7 +319,7 @@ function generateEml(headers, htmlBody, attachments = []) {
   const emlLines = [
     `From: ${headers.from || 'sender@example.com'}`,
     `To: ${headers.to || 'recipient@example.com'}`,
-    `Subject: ${headers.subject || 'No Subject'}`,
+    `Subject: ${encodeHeaderText(headers.subject || 'No Subject')}`,
     `Date: ${date}`,
     `Message-ID: ${messageId}`,
     `MIME-Version: 1.0`,
@@ -311,10 +346,10 @@ function generateEml(headers, htmlBody, attachments = []) {
     // Add inline image attachments
     for (const att of attachments) {
       emlLines.push(`--${boundary}`);
-      emlLines.push(`Content-Type: ${att.mime}; name="${att.filename}"`);
+      emlLines.push(`Content-Type: ${att.mime}; ${mimeParam('name', att.filename)}`);
       emlLines.push(`Content-Transfer-Encoding: base64`);
       emlLines.push(`Content-ID: <${att.cid}>`);
-      emlLines.push(`Content-Disposition: inline; filename="${att.filename}"`);
+      emlLines.push(`Content-Disposition: inline; ${mimeParam('filename', att.filename)}`);
       emlLines.push('');
       const attLines = att.base64.match(/.{1,76}/g) || [];
       emlLines.push(...attLines);
@@ -364,30 +399,47 @@ function parseArgs(argv) {
     debug: false,
   };
 
+  const usageError = (message) => {
+    console.error(`ERROR: ${message}`);
+    console.error('Usage: node md-to-eml.cjs SOURCE.md [OUTPUT.eml] [options]');
+    console.error('  Options: --test --test-to ADDRESS --inline-images --debug');
+    process.exit(1);
+  };
+
   const positional = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--test') {
       result.test = true;
-    } else if (args[i] === '--test-to' && i + 1 < args.length) {
-      result.testTo = args[++i];
+    } else if (args[i] === '--test-to') {
+      const value = args[i + 1];
+      if (value === undefined || value.startsWith('--')) {
+        usageError('--test-to requires a following address, not another switch');
+      }
+      result.testTo = value;
       result.test = true;
+      i++;
     } else if (args[i] === '--inline-images') {
       result.inlineImages = true;
     } else if (args[i] === '--debug') {
       result.debug = true;
-    } else if (!args[i].startsWith('--')) {
+    } else if (args[i].startsWith('--')) {
+      usageError(`unknown option: ${args[i]}`);
+    } else {
       positional.push(args[i]);
     }
   }
 
-  if (positional.length === 0) {
-    console.error('Usage: node md-to-eml.cjs SOURCE.md [OUTPUT.eml] [options]');
-    console.error('  Options: --test --test-to ADDRESS --inline-images --debug');
-    process.exit(1);
-  }
+  if (positional.length === 0) usageError('no source file given');
+  if (positional.length > 2) usageError(`unexpected extra argument: ${positional[2]}`);
 
   result.source = positional[0];
-  result.output = positional[1] || positional[0].replace(/\.md$/i, '.eml');
+  if (positional[1]) {
+    result.output = positional[1];
+  } else if (/\.md$/i.test(positional[0])) {
+    result.output = positional[0].replace(/\.md$/i, '.eml');
+  } else {
+    usageError('input is not a .md file; pass an explicit output path');
+  }
   return result;
 }
 
@@ -405,6 +457,10 @@ async function main() {
   }
 
   const outputPath = path.resolve(args.output);
+  if (outputPath === sourcePath) {
+    console.error(`ERROR: Output path resolves to the source file; refusing to overwrite it: ${outputPath}`);
+    process.exit(1);
+  }
   const sourceDir = path.dirname(sourcePath);
 
   console.log(`\u{1F4E7} Converting ${sourcePath} \u2192 ${outputPath}`);
